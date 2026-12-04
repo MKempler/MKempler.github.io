@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects &middot; Max Kempler</title>
+  <meta name="description" content="Projects by Max Kempler: Epicenter, root-cause analysis for outages, and Docket, exact trade quotes from a local model.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="masthead">
+    <a class="home" href="./">Max Kempler</a>
+    <nav aria-label="Site">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="./#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="title page-title">
+      <h1>Projects</h1>
+    </header>
+    <section aria-label="All projects">
+      <div class="section-head"><span class="label">Newest first</span></div>
+      <ol class="index">
+        <li class="entry" id="epicenter">
+          <div class="year mono label">2026</div>
+          <div class="body">
+            <h2><a href="work/epicenter.html">Epicenter</a></h2>
+            <p class="what">Finds which service caused an outage, checks the evidence behind every answer, and drafts the customer update.</p>
+            <p class="readout">
+              Ranks the true cause first on <b class="nw">95 to 98%</b> of 468 held-out outages in three benchmark suites, against <span class="nw">67 to 78%</span> for N-Sigma, the best published method.
+              <span class="cond">Suites RE1, RE2 and RE3 of RCAEval, scored from the fault time the benchmark gives every method. End to end, with its own detector: <span class="nw">84%, 86% and 62%</span>.</span>
+            </p>
+            <ul class="links">
+              <li><a href="work/epicenter.html">Case study</a></li>
+              <li><a href="https://epicenter.watch">epicenter.watch</a></li>
+              <li><a href="https://github.com/MKempler/epicenter">Code</a></li>
+            </ul>
+          </div>
+          <a class="thumb" href="work/epicenter.html" tabindex="-1" aria-hidden="true">
+            <img src="img/epicenter-verdict.jpg" width="470" height="370" alt="" loading="lazy">
+          </a>
+        </li>
+
+        <li class="entry" id="docket">
+          <div class="year mono label">2026</div>
+          <div class="body">
+            <h2><a href="work/docket.html">Docket</a></h2>
+            <p class="what">Quotes trade jobs from a voice note or a text. A local open model drafts the quote from the job description; deterministic code does the pricing, so the total always matches the price book.</p>
+            <p class="readout">
+              <b><span class="nw">19 / 20</span></b> held-out jobs quoted exactly, against <span class="nw">3 / 20</span> for the same model given the whole price book.
+              <span class="cond">Qwen 3.5 9B, running locally and unmodified, both ways.</span>
+            </p>
+            <ul class="links">
+              <li><a href="work/docket.html">Case study</a></li>
+              <li><a href="https://github.com/MKempler/docket">Code</a></li>
+            </ul>
+          </div>
+          <a class="thumb" href="work/docket.html" tabindex="-1" aria-hidden="true">
+            <img src="img/docket-quote.jpg" width="660" height="835" alt="" loading="lazy">
+          </a>
+        </li>
+        <li class="entry compact" id="neural">
+          <div class="year mono label">2026</div>
+          <div class="body">
+            <h2><a href="https://github.com/MKempler/neural">Neural</a></h2>
+            <p class="what">An open-source command center for Claude Code: run several sessions on your own computer, let one direct the others, and talk to all of them from a phone or browser.</p>
+            <ul class="links">
+              <li><a href="https://github.com/MKempler/neural">Code</a></li>
+              <li class="mono label">MIT</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry compact" id="llmintercept">
+          <div class="year mono label">2025</div>
+          <div class="body">
+            <h2><a href="https://github.com/MKempler/llmintercept">LLM Intercept</a></h2>
+            <p class="what">A FastAPI gateway between an app and its LLM provider that scans each prompt for secrets, personal data and prompt-injection patterns, then blocks, redacts or forwards it. An MVP with heuristic detectors.</p>
+            <ul class="links">
+              <li><a href="https://github.com/MKempler/llmintercept">Code</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry compact" id="compiler">
+          <div class="year mono label">2025</div>
+          <div class="body">
+            <h2><a href="https://github.com/MKempler/Compilers">Compiler</a></h2>
+            <p class="what">A compiler in Java for a small teaching language, in four stages: lexer, parser, semantic analysis with scope and type checking, and code generation to 6502a machine code. Coursework.</p>
+            <ul class="links">
+              <li><a href="https://github.com/MKempler/Compilers">Code</a></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span>Set in Newsreader and IBM Plex Mono.</span>
+    <span>No tracking.</span>
+  </footer>
+</div>
+<script src="js/theme.js" defer></script>
+</body>
+</html>

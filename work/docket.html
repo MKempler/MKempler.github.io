@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docket &middot; Max Kempler</title>
+  <meta name="description" content="Docket quotes trade jobs from a voice note. A local open model drafts the quote and deterministic code does the pricing: 19 of 20 held-out jobs exact, against 3 of 20 for the model on its own.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="masthead">
+    <a class="home" href="../">Max Kempler</a>
+    <nav aria-label="Site">
+      <a href="../projects.html">Projects</a>
+      <a href="../#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="crumb"><a href="../projects.html">Projects</a> / Docket</div>
+
+      <header class="title">
+        <h1>Docket</h1>
+        <p class="dek">Quotes trade jobs from a voice note or a text. A local open model drafts the quote from the job description; deterministic code does the pricing, so the total always matches the price book.</p>
+      </header>
+
+      <dl class="meta">
+        <div><dt class="label">When</dt><dd>November 2026</dd></div>
+        <div><dt class="label">Built for</dt><dd>Hermes Agent plugin hackathon</dd></div>
+        <div><dt class="label">Role</dt><dd>Solo</dd></div>
+        <div class="wide"><dt class="label">Stack</dt><dd>Python, a Hermes Agent plugin, Qwen 3.5 9B in Ollama, local Whisper, SQLite</dd></div>
+        <div class="wide" style="grid-column: 1 / -1"><dt class="label">Links</dt><dd>
+          <ul class="links">
+            <li><a href="https://github.com/MKempler/docket">Code</a></li>
+            <li><a href="https://github.com/MKempler/docket#readme">Demo video</a></li>
+            <li><a href="https://github.com/MKempler/docket/tree/main/evals">Evaluation</a></li>
+          </ul>
+        </dd></div>
+      </dl>
+
+      <figure class="plate">
+        <div class="frame">
+          <img src="../img/docket-phones.jpg" width="1600" height="1031"
+               alt="Two phone screens. Left, the owner's Telegram chat: a typed job, the priced quote card totalling $1,972.36, then notices that the customer opened and accepted it, with buttons to book a day. Right, the customer's accept page for another quote, with each line, the total and an Accept quote button.">
+        </div>
+        <figcaption><span class="n">Fig. 1</span>From the live test. The owner types the job on Telegram and gets a priced card to send; the customer opens the link and accepts; the owner books the day with one tap.</figcaption>
+      </figure>
+
+      <section aria-labelledby="problem">
+        <div class="row">
+          <h2 id="problem"><span class="label">The problem</span>A quote has to be right to the cent</h2>
+        </div>
+        <div class="row">
+          <p>Plumbers, electricians and handymen quote jobs from a price list, often from a van or a basement. A language model is good at reading a job described the way people say it. It is not good at arithmetic, and a quote that is off by a few hundred dollars costs the business real money.</p>
+          <aside class="note">
+            <p>Given the whole price book, the bare model quoted a confident <strong>$1,815.74</strong> for a water heater at a ZIP code the price book doesn&rsquo;t cover.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="built">
+        <div class="row">
+          <h2 id="built"><span class="label">What I built</span>The model reads; code prices</h2>
+        </div>
+        <div class="row">
+          <p>Docket is a plugin for Hermes Agent. Describe the job in a text or a voice note, and a quote card comes back with Send, Edit and Discard buttons. Five rules drive the design:</p>
+          <aside class="note">
+            <p>Works in Telegram, Slack, Discord, Hermes Desktop and the command line.</p>
+          </aside>
+        </div>
+        <div class="row">
+          <ol class="steps">
+            <li><b>The model never produces a number.</b> It maps words to price-book codes and quantities through a schema with no money fields. Code does every calculation in exact decimals, rounded once per line.</li>
+            <li><b>Nothing is guessed.</b> Work the price book can&rsquo;t price becomes a needs-price line, and a quote with one can&rsquo;t be sent.</li>
+            <li><b>Nothing reaches a customer without a tap.</b> The buttons send directly, with no model turn, and scheduled runs are blocked from sending.</li>
+            <li><b>Every send happens once and is versioned.</b> A double tap sends once; revising a quote makes a v2 and voids v1&rsquo;s customer link.</li>
+            <li><b>Code checks what code can read.</b> ZIP codes, weekend, after-hours and emergency work, membership and stated labor hours are read from the words by code, whatever the model says.</li>
+          </ol>
+          <aside class="note">
+            <p>161 tests; CI runs them on Python 3.11 to 3.14.</p>
+            <a class="src" href="https://github.com/MKempler/docket">Repository</a>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="proof">
+        <div class="row">
+          <h2 id="proof"><span class="label">Proof</span>60 messy job descriptions</h2>
+        </div>
+        <div class="row">
+          <figure class="fig">
+            <div class="bars" role="img" aria-label="Held-out 20 jobs quoted exactly: bare model 3, Docket's parser with no model 16, Docket 19.">
+              <div class="bar-row"><span class="k">Bare model</span><span class="track"><i style="--n:3"></i></span><span class="v">3 / 20</span></div>
+              <div class="bar-row"><span class="k">Parser, no model</span><span class="track"><i style="--n:16"></i></span><span class="v">16 / 20</span></div>
+              <div class="bar-row us"><span class="k">Docket</span><span class="track"><i style="--n:19"></i></span><span class="v">19 / 20</span></div>
+            </div>
+            <figcaption><span class="n">Fig. 2</span>Held-out jobs quoted exactly, same local model both ways. The bare model was given the full price book and every pricing rule.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Scoring.</strong> A job counts only if the total is exact to the cent, or the answer correctly flags work the price book can&rsquo;t price.</p>
+            <p>The 20 held-out jobs were written after the first run and never used for tuning.</p>
+            <a class="src" href="https://github.com/MKempler/docket/tree/main/evals">evals/</a>
+          </aside>
+        </div>
+        <div class="row">
+          <p>With the same Qwen 3.5 9B model running locally, Docket quoted 19 of 20 held-out jobs exactly; the model on its own got 3. All of Docket&rsquo;s misses across both sets were safe: the total was right, but a line was flagged for the owner to check before sending.</p>
+        </div>
+        <div class="row">
+          <div class="table-wrap">
+            <table>
+              <caption>Jobs quoted exactly</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Original 40</th><th scope="col">Held-out 20</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Bare model, full price book</th><td>8 / 40</td><td>3 / 20</td></tr>
+                <tr><th scope="row">Docket&rsquo;s parser, no model</th><td>27 / 40</td><td>16 / 20</td></tr>
+                <tr class="us"><th scope="row">Docket</th><td>37 / 40</td><td>19 / 20</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="row">
+          <p>Voice notes go through Hermes&rsquo;s local Whisper. Docket hands the recognizer the owner&rsquo;s own price-book words, so trade terms come out spelled the way the price book spells them, and it reads numbers the way people say them: &ldquo;six two seven oh seven&rdquo; becomes 62707.</p>
+          <aside class="note">
+            <p>Measured on 20 spoken jobs, read aloud by three macOS voices. The set was committed before any voice results existed.</p>
+          </aside>
+        </div>
+        <div class="row">
+          <div class="table-wrap">
+            <table>
+              <caption>Voice held-out set, quoted exactly</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Whisper base</th><th scope="col">Whisper small.en</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Plain transcription</th><td>15 / 20</td><td>16 / 20</td></tr>
+                <tr class="us"><th scope="row">With Docket&rsquo;s vocabulary hint</th><td>17 / 20</td><td>18 / 20</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <figure class="plate">
+        <div class="frame">
+          <img src="../img/docket-board.jpg" width="1625" height="370" loading="lazy" alt="Docket's Jobs board in Hermes Desktop.">
+        </div>
+        <figcaption><span class="n">Fig. 3</span>The Jobs board inside Hermes Desktop.</figcaption>
+      </figure>
+
+      <section aria-labelledby="decisions">
+        <div class="row">
+          <h2 id="decisions"><span class="label">Decisions</span>Where the guarantees come from</h2>
+        </div>
+        <div class="row">
+          <ul class="decisions">
+            <li><b>Arithmetic in code, not in a prompt.</b> A prompt can describe a price book; it can&rsquo;t guarantee the sum. Bigger cloud models do better on their own, but the total should never depend on which model is plugged in.</li>
+            <li><b>No money fields in the schema.</b> The model has nowhere to put a price, so it can&rsquo;t invent one.</li>
+            <li><b>Approval gates in the agent.</b> A hook asks before the agent sends a quote or saves a price-book change, listing the exact changes, and blocks both from scheduled runs.</li>
+            <li><b>No email or texts sent on the owner&rsquo;s behalf.</b> Docket writes the customer email and PDF to an outbox and hands over a message ready to forward; the owner chooses how it reaches the customer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="limits">
+        <div class="row">
+          <h2 id="limits"><span class="label">Limits</span>Where it falls short</h2>
+        </div>
+        <div class="row">
+          <ul class="decisions">
+            <li><b>The test sets are small.</b> 60 written jobs and 20 spoken ones: enough to show the gap, not to put a precise rate on it.</li>
+            <li><b>It prices only what the transcript names.</b> A word Whisper drops becomes a line missing from the card the owner checks before sending, never a guessed one.</li>
+            <li><b>The accept page runs locally by default.</b> Docket warns when a customer link would only open on the owner&rsquo;s own computer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="next" aria-label="Next project">
+        <div class="label">Next</div>
+        <a href="epicenter.html">Epicenter</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="colophon">
+    <span>Set in Newsreader and IBM Plex Mono.</span>
+    <span>No tracking.</span>
+  </footer>
+</div>
+<script src="../js/theme.js" defer></script>
+</body>
+</html>

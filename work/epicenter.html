@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epicenter &middot; Max Kempler</title>
+  <meta name="description" content="Epicenter finds which service caused an outage, checks the evidence behind every answer, and drafts the customer update. Ranks the true cause first on 95 to 98% of 468 held-out outages.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="masthead">
+    <a class="home" href="../">Max Kempler</a>
+    <nav aria-label="Site">
+      <a href="../projects.html">Projects</a>
+      <a href="../#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="crumb"><a href="../projects.html">Projects</a> / Epicenter</div>
+
+      <header class="title">
+        <h1>Epicenter</h1>
+        <p class="dek">Finds which service caused an outage, checks the evidence behind every answer, and drafts the customer update.</p>
+      </header>
+
+      <dl class="meta">
+        <div><dt class="label">When</dt><dd>Oct 26 to Nov 4, 2026</dd></div>
+        <div><dt class="label">Built for</dt><dd>Meta Global AI Developer Hackathon</dd></div>
+        <div><dt class="label">Role</dt><dd>Solo, Indie track</dd></div>
+        <div class="wide"><dt class="label">Stack</dt><dd>Python, Meta Muse Spark and Glimmer 30B, vLLM, QLoRA on Modal, a static site</dd></div>
+        <div class="wide" style="grid-column: 1 / -1"><dt class="label">Links</dt><dd>
+          <ul class="links">
+            <li><a href="https://epicenter.watch/replay/">Replay an outage</a></li>
+            <li><a href="https://github.com/MKempler/epicenter">Code</a></li>
+            <li><a href="#demo">3-minute demo</a></li>
+            <li><a href="https://huggingface.co/maxkempler/epicenter-glimmer-30b-rca-lora">Fine-tuned model</a></li>
+          </ul>
+        </dd></div>
+      </dl>
+
+      <figure class="plate">
+        <div class="frame">
+          <img src="../img/epicenter-console.jpg" width="1800" height="1125"
+               alt="The Epicenter replay console. Left, a list of recorded outages. Middle, six metric charts that jump at the red alarm line. Right, the agent's flight log of tool calls and its verdict: currencyservice first, confidence 95%, marked verified.">
+        </div>
+        <figcaption><span class="n">Fig. 1</span>The replay console at epicenter.watch, on a recorded outage in Online Boutique. The metrics that moved around the alarm, the agent&rsquo;s flight log, and its verdict: currencyservice first at 95%, verified.</figcaption>
+      </figure>
+
+      <figure class="plate" id="demo">
+        <div class="frame video">
+          <button class="facade" type="button" data-video="3jAsTLdBPuw" aria-label="Play the 3-minute Epicenter demo. Loads YouTube.">
+            <img src="../img/epicenter-demo.jpg" width="1280" height="720" alt="" loading="lazy">
+            <span class="play mono">Play the demo <span class="dim">3 min, loads YouTube</span></span>
+          </button>
+        </div>
+        <figcaption><span class="n">Fig. 2</span>The 3-minute demo: an outage replayed from alarm to verified verdict. Also on <a href="https://www.youtube.com/watch?v=3jAsTLdBPuw">YouTube</a>.</figcaption>
+      </figure>
+
+      <section aria-labelledby="problem">
+        <div class="row">
+          <h2 id="problem"><span class="label">The problem</span>One broken service, a dozen red dashboards</h2>
+        </div>
+        <div class="row">
+          <p>When one service in a distributed system breaks, the alarms rarely stop at that service. Its callers slow down and start failing too, so the dashboards show many unhealthy services and only one cause. Whoever is on call has to tell the cause from its victims, quickly, and then explain it to a customer.</p>
+          <aside class="note">
+            <p><strong>The benchmark.</strong> RCAEval injects faults into three demo systems: Online Boutique, Sock Shop and Train Ticket. 735 outages in three suites; 468 of them held out for testing.</p>
+            <a class="src" href="https://github.com/phamquiluan/RCAEval">RCAEval on GitHub</a>
+          </aside>
+        </div>
+        <div class="row">
+          <p>A language model can read telemetry well, but it is just as fluent when it is wrong. During an outage, a confident answer that cites nothing is worse than no answer.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="built">
+        <div class="row">
+          <h2 id="built"><span class="label">What I built</span>Detect, investigate, verify, hand off</h2>
+        </div>
+        <div class="row">
+          <ol class="steps">
+            <li><b>Detect.</b> Classical detectors (a rolling z-score, an isolation forest and an LSTM autoencoder) flag when the system departs from its recent normal.</li>
+            <li><b>Investigate.</b> An agent works through up to ten turns of read-only tools over metrics, logs, traces and the call graph, and is asked to tell causes from victims. It returns five ranked causes, each citing the tool calls that support it.</li>
+            <li><b>Verify.</b> A deterministic checker accepts a cause only if a call it cites was really made and returned evidence for that service. A rejected cause scores as a miss, so the next guess can&rsquo;t move up into its place.</li>
+            <li><b>Hand off.</b> The agent drafts the internal ticket note and the customer update. Every sentence cites evidence, and the share whose citations check out is reported.</li>
+          </ol>
+          <aside class="note">
+            <p>Detection is deliberately not a language model, so the model&rsquo;s contribution can be measured on its own.</p>
+            <p>The tools: <code>compare_to_baseline</code>, <code>get_metric_window</code>, <code>get_logs</code>, <code>get_trace_errors</code>, <code>get_dependencies</code>.</p>
+            <a class="src" href="https://github.com/MKempler/epicenter/blob/main/src/verify.py">src/verify.py</a>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="proof">
+        <div class="row">
+          <h2 id="proof"><span class="label">Proof</span>468 held-out outages</h2>
+        </div>
+
+        <div class="row">
+          <figure class="fig">
+            <div class="dotplot" role="img" aria-label="Top-1 accuracy by suite. RE1: Epicenter 95.1%, end to end 84.0%, N-Sigma 66.7%, no-AI control 49.8%. RE2: 96.3%, 85.8%, 77.8%, 69.8%. RE3: 97.5%, 61.7%, 71.6%, 49.4%.">
+              <div class="dp-row"><span class="k"><b>RE1</b>225</span>
+                <div class="track">
+                  <i class="tick" style="--v:.6"></i><i class="tick" style="--v:.8"></i>
+                  <i class="dot ctl" style="--v:.498"></i><i class="dot ns" style="--v:.667"></i>
+                  <i class="dot e2e" style="--v:.840"></i><i class="dot ep" style="--v:.951"></i>
+                </div></div>
+              <div class="dp-row"><span class="k"><b>RE2</b>162</span>
+                <div class="track">
+                  <i class="tick" style="--v:.6"></i><i class="tick" style="--v:.8"></i>
+                  <i class="dot ctl" style="--v:.698"></i><i class="dot ns" style="--v:.778"></i>
+                  <i class="dot e2e" style="--v:.858"></i><i class="dot ep" style="--v:.963"></i>
+                </div></div>
+              <div class="dp-row"><span class="k"><b>RE3</b>81</span>
+                <div class="track">
+                  <i class="tick" style="--v:.6"></i><i class="tick" style="--v:.8"></i>
+                  <i class="dot ctl" style="--v:.494"></i><i class="dot e2e" style="--v:.617"></i>
+                  <i class="dot ns" style="--v:.716"></i><i class="dot ep" style="--v:.975"></i>
+                </div></div>
+              <div class="dp-axis"><span></span>
+                <div class="track"><span style="--v:.4">40%</span><span style="--v:.6">60%</span><span style="--v:.8">80%</span><span style="--v:1">100%</span></div>
+              </div>
+              <ul class="legend">
+                <li><i class="dot ep"></i>Epicenter, from the fault time</li>
+                <li><i class="dot e2e"></i>Epicenter, end to end</li>
+                <li><i class="dot ns"></i>N-Sigma, best published</li>
+                <li><i class="dot ctl"></i>No-AI control</li>
+              </ul>
+            </div>
+            <figcaption><span class="n">Fig. 3</span>Top-1 accuracy, the true cause ranked first, on each held-out suite. Numbers under the suite names are outages.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>The suites.</strong> RE1: 225 outages, metrics only. RE2: 162, with metrics, logs and traces. RE3: 81 code-level faults, which barely move the metrics.</p>
+            <p>Baselines were re-run on exactly these cases. The harness reproduces the BARO paper&rsquo;s own Table 6 numbers.</p>
+            <a class="src" href="https://github.com/MKempler/epicenter#evaluation-in-detail">Evaluation in detail</a>
+          </aside>
+        </div>
+
+        <div class="row">
+          <p>The agent ranks the true cause first on 95.1 to 97.5 percent of held-out outages, against 66.7 to 77.8 percent for N-Sigma, the best published method, and beats it on every suite (paired exact McNemar: p = 1e-16, 2e-7 and 6e-6).</p>
+          <aside class="note">
+            <p><strong>Pre-registered.</strong> The scoring code, prompts and data split were tagged in git before the first model run.</p>
+            <a class="src" href="https://github.com/MKempler/epicenter/tree/eval-spec-v1">tag eval-spec-v1</a>
+          </aside>
+        </div>
+        <div class="row">
+          <p>Those numbers start where the benchmark starts every method: at the fault time. Real outages don&rsquo;t come with one. End to end, with Epicenter&rsquo;s own detector choosing where to look, it scores 84%, 86% and 62% on RE1, RE2 and RE3. RE3&rsquo;s code-level faults barely move the metrics; adding error logs to the detector lifted it from 35%.</p>
+        </div>
+
+        <div class="row">
+          <div class="table-wrap">
+            <table>
+              <caption>Top-1 accuracy, held-out test split, %</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">RE1</th><th scope="col">RE2</th><th scope="col">RE3</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">No-AI control</th><td>49.8</td><td>69.8</td><td>49.4</td></tr>
+                <tr><th scope="row">N-Sigma, best published</th><td>66.7</td><td>77.8</td><td>71.6</td></tr>
+                <tr class="us"><th scope="row">Epicenter agent</th><td>95.1</td><td>96.3</td><td>97.5</td></tr>
+                <tr><th scope="row">Epicenter, end to end</th><td>84.0</td><td>85.8</td><td>61.7</td></tr>
+                <tr><th scope="row">Glimmer 30B, base</th><td>65.3</td><td>58.6</td><td>58.0</td></tr>
+                <tr><th scope="row">Glimmer 30B, fine-tuned</th><td>91.1</td><td>94.4</td><td>81.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="note">
+            <p>Every number comes from a recorded run and reproduces without network access.</p>
+            <a class="src" href="https://github.com/MKempler/epicenter/tree/main/runs">runs/</a>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="weights">
+        <div class="row">
+          <h2 id="weights"><span class="label">Open weights</span>Teaching a 30B model to finish</h2>
+        </div>
+        <div class="row">
+          <p>The hosted model scores best, but a team may not want its telemetry leaving its own hardware. Meta&rsquo;s open-weight Glimmer 30B fits on one GPU. Out of the box it lost the thread: on 140 of the 468 test outages it never submitted a ranking.</p>
+          <aside class="note">
+            <p>About <strong>$13</strong> of Modal credit, from downloading the weights to both test-split evaluations.</p>
+          </aside>
+        </div>
+        <div class="row">
+          <p>I fine-tuned it on the hosted agent&rsquo;s own work: 212 investigations from the training split where it ranked the true cause first and the checker accepted it. QLoRA with rank-32 adapters, two epochs, one H100. Test cases were never read.</p>
+          <aside class="note">
+            <p>Still behind the hosted agent on first place for RE1 (p = 0.035) and RE3 (p &lt; 0.001); level on RE2 and on top-3 for every suite.</p>
+            <a class="src" href="https://huggingface.co/maxkempler/epicenter-glimmer-30b-rca-lora">Adapter and model card</a>
+          </aside>
+        </div>
+        <div class="row">
+          <div class="table-wrap">
+            <table>
+              <caption>Glimmer 30B on the test split</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Base</th><th scope="col">Fine-tuned</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Top-1 %, RE1 / RE2 / RE3</th><td>65.3 / 58.6 / 58.0</td><td>91.1 / 94.4 / 81.5</td></tr>
+                <tr><th scope="row">Top-3 %, RE1 / RE2 / RE3</th><td>75.1 / 60.5 / 64.2</td><td>98.7 / 98.8 / 95.1</td></tr>
+                <tr><th scope="row">Never submitted a ranking</th><td>140 of 468</td><td>1 of 468</td></tr>
+                <tr><th scope="row">Median turns</th><td>11</td><td>6</td></tr>
+                <tr><th scope="row">Median seconds</th><td>126</td><td>80</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <figure class="plate">
+        <div class="frame">
+          <img src="../img/epicenter-replay.jpg" width="2000" height="958" loading="lazy"
+               alt="A recorded investigation in the console: metrics around the alarm line and the verdict, currencyservice first at 95% and verified, with a panel open comparing checkoutservice's strongest evidence with the cause's.">
+        </div>
+        <figcaption><span class="n">Fig. 4</span>The &ldquo;why not first?&rdquo; panel: the console compares the runner-up&rsquo;s strongest evidence with the cause&rsquo;s.</figcaption>
+      </figure>
+
+      <section aria-labelledby="decisions">
+        <div class="row">
+          <h2 id="decisions"><span class="label">Decisions</span>What I chose, and what I threw out</h2>
+        </div>
+        <div class="row">
+          <ul class="decisions">
+            <li><b>A checker instead of trust.</b> The verifier is plain code. It can&rsquo;t make the agent smarter, but it stops an answer with no evidence behind it from reaching the person on call.</li>
+            <li><b>Rules fixed before results.</b> I tagged the scoring code, prompts and split before the first model run, and tagged each later addition before its first test run, so no number was tuned on the test set.</li>
+            <li><b>A re-ranker I didn&rsquo;t ship.</b> A rule that demotes downstream &ldquo;victim&rdquo; services using the call graph sounded right. On the training investigations it dropped top-1 from 92.8% to 88.7%, breaking 11 and fixing none, so it stayed out.</li>
+            <li><b>A site with no server.</b> Every investigation on epicenter.watch was recorded, so anyone can replay all 468 without a GPU or an API key.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="limits">
+        <div class="row">
+          <h2 id="limits"><span class="label">Limits</span>Where it falls short</h2>
+        </div>
+        <div class="row">
+          <ul class="decisions">
+            <li><b>Benchmarks are cleaner than production.</b> RCAEval injects one fault at a time into three demo systems. Real outages overlap and cascade, with noisier telemetry.</li>
+            <li><b>Detection is the weak link.</b> Even with error logs, the detector misses 30 of RE3&rsquo;s 81 outages.</li>
+            <li><b>It can blame a service&rsquo;s own database.</b> In 2 of the hosted agent&rsquo;s 19 wrong first answers, it named a service&rsquo;s MongoDB instead of the service. The checker confirms evidence is real, not which way cause and effect run.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="next" aria-label="Next project">
+        <div class="label">Next</div>
+        <a href="docket.html">Docket</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="colophon">
+    <span>Set in Newsreader and IBM Plex Mono.</span>
+    <span>No tracking.</span>
+  </footer>
+</div>
+<script src="../js/theme.js" defer></script>
+<script>
+  // Click-to-load: no YouTube request until the reader asks for the video.
+  document.querySelectorAll(".facade").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.video + "?autoplay=1&rel=0";
+      f.title = "Epicenter demo";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+</script>
+</body>
+</html>

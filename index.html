@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Max Kempler</title>
+  <meta name="description" content="Max Kempler builds software that finds out why systems break and shows its evidence. Projects: Epicenter and Docket.">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="masthead">
+    <a class="home" href="./" aria-current="page">Max Kempler</a>
+    <nav aria-label="Site">
+      <a href="projects.html">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" type="button">Dark</button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="intro" aria-labelledby="name">
+      <div class="intro-head">
+        <h1 id="name">Max Kempler</h1>
+        <picture class="portrait">
+          <source type="image/webp" srcset="img/max-kempler-240.webp 240w, img/max-kempler-480.webp 480w" sizes="(min-width: 60rem) 10rem, 3.5rem">
+          <img src="img/max-kempler-240.jpg" srcset="img/max-kempler-240.jpg 240w, img/max-kempler-480.jpg 480w" sizes="(min-width: 60rem) 10rem, 3.5rem" width="240" height="240" alt="Max Kempler">
+        </picture>
+        <p class="lede">Hey! I&rsquo;m Max.</p>
+        <p class="intro-more">I live in New York City and work remotely as a support engineer at LightRiver. I debug production issues on fiber-optic networks for enterprise customers. I&rsquo;m also getting my master&rsquo;s in CS at Georgia Tech.</p>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="section-head">
+        <h2 id="work-h" class="label">Featured projects</h2>
+              </div>
+
+      <ol class="featured">
+        <li class="feat">
+          <h3><a href="work/epicenter.html">Epicenter</a></h3>
+          <p class="what">Finds which service caused an outage and checks the evidence behind every answer.</p>
+          <p class="key"><span class="num">95 to 98%</span>
+            <span class="cond">top-1 across three benchmark suites, vs <span class="nw">67 to 78%</span> for the best published method. Scored from the benchmark&rsquo;s given fault time; <a href="work/epicenter.html#proof">full numbers</a>.</span></p>
+        </li>
+        <li class="feat">
+          <h3><a href="work/docket.html">Docket</a></h3>
+          <p class="what">Quotes trade jobs from a voice note; a local model reads the job and code does the pricing.</p>
+          <p class="key"><span class="num">19 / 20</span>
+            <span class="cond">held-out jobs quoted exactly, vs <span class="nw">3 / 20</span> for the same model on its own.</span></p>
+        </li>
+      </ol>
+      <p class="more"><a href="projects.html">All projects</a></p>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="section-head">
+        <h2 id="contact-h" class="label">Contact</h2>
+      </div>
+      <dl>
+        <dt class="label">Email</dt><dd><a href="mailto:maxkempler@gmail.com">maxkempler@gmail.com</a></dd>
+        <dt class="label">GitHub</dt><dd><a href="https://github.com/MKempler">github.com/MKempler</a></dd>
+        <dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/max-kempler">linkedin.com/in/max-kempler</a></dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <span>Set in Newsreader and IBM Plex Mono.</span>
+    <span>No tracking.</span>
+  </footer>
+</div>
+<script src="js/theme.js" defer></script>
+</body>
+</html>
