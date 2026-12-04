@@ -644,3 +644,8 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
 /* 404 */
 .notfound { padding: 4rem 0 6rem; }
 .notfound h1 { font-size: clamp(2.6rem, 8vw, 4rem); letter-spacing: -0.018em; margin-bottom: 1.2rem; }
+
+/* About page */
+.prose-block { padding-top: 2.25rem; max-width: var(--measure); }
+.prose-block .section-head { margin-bottom: 1.1rem; }
+.prose-block p { margin: 0 0 1rem; }
