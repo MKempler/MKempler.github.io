@@ -46,7 +46,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --paper: #121110;
     --paper-2: #1a1917;
     --ink: #e7e4dd;
@@ -59,19 +59,6 @@
     --plate-frame: #2c2a26;
     color-scheme: dark;
   }
-}
-:root[data-theme="dark"] {
-  --paper: #121110;
-  --paper-2: #1a1917;
-  --ink: #e7e4dd;
-  --ink-2: #a39e94;
-  --rule: #2c2a26;
-  --rule-strong: #45423c;
-  --accent: #e8795a;
-  --accent-soft: rgba(232, 121, 90, 0.14);
-  --mark-2: #7d786e;
-  --plate-frame: #2c2a26;
-  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -171,21 +158,13 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 1.25rem;
   align-items: baseline;
 }
-.masthead nav a, .theme-toggle {
+.masthead nav a {
   font-family: var(--mono);
   font-size: 0.8125rem;
   color: var(--ink-2);
   text-decoration: none;
 }
 .masthead nav a:hover { color: var(--accent); }
-.theme-toggle {
-  background: none;
-  border: 0;
-  padding: 0.6rem 0;
-  margin: -0.6rem 0;
-  cursor: pointer;
-}
-.theme-toggle:hover { color: var(--accent); }
 
 /* ---------- The two-column report grid ---------- */
 /* Each .row is a paragraph (or block) with an optional margin note beside it. */
