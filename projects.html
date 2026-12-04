@@ -39,13 +39,13 @@
               <span class="cond">Suites RE1, RE2 and RE3 of RCAEval, scored from the fault time the benchmark gives every method. End to end, with its own detector: <span class="nw">84%, 86% and 62%</span>.</span>
             </p>
             <ul class="links">
-              <li><a href="work/epicenter.html">Case study</a></li>
-              <li><a href="https://epicenter.watch">epicenter.watch</a></li>
-              <li><a href="https://github.com/MKempler/epicenter">Code</a></li>
+              <li><a class="btn" href="work/epicenter.html">Case study &rarr;</a></li>
+              <li><a class="btn" href="https://epicenter.watch">Live demo &rarr;</a></li>
+              <li><a class="btn" href="https://github.com/MKempler/epicenter">GitHub &rarr;</a></li>
             </ul>
           </div>
           <a class="thumb" href="work/epicenter.html" tabindex="-1" aria-hidden="true">
-            <img src="img/epicenter-chart.jpg" width="948" height="580" alt="" loading="lazy">
+            <img src="img/epicenter-card-1200.jpg" srcset="img/epicenter-card-1200.jpg 1200w, img/epicenter-card.jpg 2400w" sizes="(min-width: 60rem) 22rem, 100vw" width="1600" height="1000" alt="" loading="lazy">
           </a>
         </li>
 
@@ -59,46 +59,66 @@
               <span class="cond">Qwen 3.5 9B, running locally and unmodified, both ways.</span>
             </p>
             <ul class="links">
-              <li><a href="work/docket.html">Case study</a></li>
-              <li><a href="https://github.com/MKempler/docket">Code</a></li>
+              <li><a class="btn" href="work/docket.html">Case study &rarr;</a></li>
+              <li><a class="btn" href="https://github.com/MKempler/docket">GitHub &rarr;</a></li>
             </ul>
           </div>
           <a class="thumb" href="work/docket.html" tabindex="-1" aria-hidden="true">
-            <img src="img/docket-accept.jpg" width="672" height="1218" alt="" loading="lazy">
+            <img src="img/docket-card-1200.jpg" srcset="img/docket-card-1200.jpg 1200w, img/docket-card.jpg 2400w" sizes="(min-width: 60rem) 22rem, 100vw" width="1600" height="1000" alt="" loading="lazy">
           </a>
         </li>
-        <li class="entry compact" id="neural">
+        <li class="entry" id="neural">
           <div class="year mono label">2026</div>
           <div class="body">
             <h2><a href="https://github.com/MKempler/neural">Neural</a></h2>
             <p class="what">An open-source command center for Claude Code: run several sessions on your own computer, let one direct the others, and talk to all of them from a phone or browser.</p>
+            <p class="readout">
+              Keeps every session running, restarts the ones that crash, and keeps a searchable history of everything said.
+              <span class="cond">Scheduled jobs, per-session usage, push notifications. Runs on your own machine: no account, no telemetry. MIT license.</span>
+            </p>
             <ul class="links">
-              <li><a href="https://github.com/MKempler/neural">Code</a></li>
-              <li class="mono label">MIT</li>
+              <li><a class="btn" href="https://github.com/MKempler/neural">GitHub &rarr;</a></li>
             </ul>
           </div>
+          <a class="thumb" href="https://github.com/MKempler/neural" tabindex="-1" aria-hidden="true">
+            <img src="img/neural-card-1200.jpg" srcset="img/neural-card-1200.jpg 1200w, img/neural-card.jpg 2400w" sizes="(min-width: 60rem) 22rem, 100vw" width="1600" height="1000" alt="" loading="lazy">
+          </a>
         </li>
 
-        <li class="entry compact" id="llmintercept">
+        <li class="entry" id="llmintercept">
           <div class="year mono label">2025</div>
           <div class="body">
             <h2><a href="https://github.com/MKempler/llmintercept">LLM Intercept</a></h2>
-            <p class="what">A FastAPI gateway between an app and its LLM provider that scans each prompt for secrets, personal data and prompt-injection patterns, then blocks, redacts or forwards it. An MVP with heuristic detectors.</p>
+            <p class="what">A gateway between an app and its LLM provider. It scans each prompt for secrets, personal data and prompt-injection patterns, then blocks, redacts or forwards it.</p>
+            <p class="readout">
+              FastAPI gateway with OpenAI, Anthropic and Google-compatible routes, a policy engine, audit logs and a React dashboard.
+              <span class="cond">An MVP: the detectors are pattern-based. Dashboard shown with its built-in demo data.</span>
+            </p>
             <ul class="links">
-              <li><a href="https://github.com/MKempler/llmintercept">Code</a></li>
+              <li><a class="btn" href="https://github.com/MKempler/llmintercept">GitHub &rarr;</a></li>
             </ul>
           </div>
+          <a class="thumb" href="https://github.com/MKempler/llmintercept" tabindex="-1" aria-hidden="true">
+            <img src="img/llmintercept-card-1200.jpg" srcset="img/llmintercept-card-1200.jpg 1200w, img/llmintercept-card.jpg 2400w" sizes="(min-width: 60rem) 22rem, 100vw" width="1600" height="1000" alt="" loading="lazy">
+          </a>
         </li>
 
-        <li class="entry compact" id="compiler">
+        <li class="entry" id="compiler">
           <div class="year mono label">2025</div>
           <div class="body">
             <h2><a href="https://github.com/MKempler/Compilers">Compiler</a></h2>
-            <p class="what">A compiler in Java for a small teaching language, in four stages: lexer, parser, semantic analysis with scope and type checking, and code generation to a 6502a-style machine-code image. Coursework.</p>
+            <p class="what">A compiler in Java for a small teaching language, from source code to 6502a machine code.</p>
+            <p class="readout">
+              Four stages: lexer, parser, semantic analysis with scope and type checking, and code generation to a 256-byte memory image.
+              <span class="cond">Coursework. The image is real output from its first test program.</span>
+            </p>
             <ul class="links">
-              <li><a href="https://github.com/MKempler/Compilers">Code</a></li>
+              <li><a class="btn" href="https://github.com/MKempler/Compilers">GitHub &rarr;</a></li>
             </ul>
           </div>
+          <a class="thumb" href="https://github.com/MKempler/Compilers" tabindex="-1" aria-hidden="true">
+            <img src="img/compiler-card-1200.jpg" srcset="img/compiler-card-1200.jpg 1200w, img/compiler-card.jpg 2400w" sizes="(min-width: 60rem) 22rem, 100vw" width="1600" height="1000" alt="" loading="lazy">
+          </a>
         </li>
       </ol>
     </section>

@@ -649,3 +649,41 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
 .prose-block { padding-top: 2.25rem; max-width: var(--measure); }
 .prose-block .section-head { margin-bottom: 1.1rem; }
 .prose-block p { margin: 0 0 1rem; }
+
+/* Projects: obvious links, one image size */
+.entry h2 a, .feat h3 a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.16em;
+}
+.entry h2 a::after, .feat h3 a::after { content: " \2192"; font-size: 0.7em; color: var(--accent); }
+.entry h2 a:hover, .feat h3 a:hover { color: var(--accent); }
+.links { gap: 0.5rem 0.5rem; margin-top: 0.2rem; }
+.links a.btn {
+  display: inline-block;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--ink-2);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.links a.btn:hover { border-color: var(--accent); color: var(--accent); }
+.thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; transition: border-color .15s; }
+.thumb:hover { border-color: var(--accent); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+/* Home featured: text left, image right, same image size as Projects */
+.feat { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.feat .feat-body > * + * { margin-top: 0.5rem; }
+.feat .links { margin-top: 1rem; }
+.more a.btn {
+  display: inline-block; padding: 0.5rem 0.7rem; border: 1px solid var(--ink-2);
+  border-radius: 4px; text-decoration: none; color: var(--ink);
+}
+.more a.btn:hover { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 60rem) {
+  .feat { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 2rem; align-items: start; }
+  .feat .thumb { margin-top: 0.4rem; }
+}
+.thumb { max-width: none; }
