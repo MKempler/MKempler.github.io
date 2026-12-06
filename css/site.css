@@ -740,3 +740,17 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
   .feat .thumb { order: 2; margin: 0.9rem 0 0.4rem; }
   .feat .feat-body > :not(h3) { order: 3; }
 }
+
+/* Projects page: screenshot full width under each entry's text, big enough to read */
+@media (min-width: 60rem) {
+  .entry, .entry.compact { grid-template-columns: 6rem minmax(0, 1fr); }
+  .entry .body { max-width: 38rem; }
+  .entry .thumb { grid-column: 2; grid-row: 2; margin-top: 1.6rem; }
+}
+
+/* Home featured: screenshot full width under the text, same as Projects */
+@media (min-width: 60rem) {
+  .feat { grid-template-columns: minmax(0, 1fr); }
+  .feat .feat-body { max-width: 38rem; }
+  .feat .thumb { margin-top: 1.4rem; }
+}
