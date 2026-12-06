@@ -706,3 +706,37 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
   .kid-photo { margin-top: 0.35rem; }
 }
 .kid-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--plate-frame); }
+
+/* About: contact row under the title */
+.contact-row {
+  list-style: none; margin: 0.4rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+  font-size: 0.875rem; color: var(--ink-2);
+}
+.contact-row a { padding: 0.35rem 0; display: inline-block; }
+
+/* About: work section, company and dates in a left column */
+.work-block { max-width: none; }
+.role-side h3 { font-size: 1.35rem; font-weight: 400; margin: 0; }
+.role-when { margin: 0.4rem 0 0.9rem; line-height: 1.6; }
+.role-title { font-style: italic; color: var(--ink); margin: 0 0 0.6rem; }
+.role-body .role-title:not(:first-child) { margin-top: 1.4rem; }
+.role-sub { font-style: normal; font-size: 0.75rem; color: var(--ink-2); letter-spacing: 0.04em; margin-left: 0.5rem; text-transform: uppercase; }
+.role-points { margin: 0; padding: 0; list-style: none; }
+.role-points li { position: relative; padding-left: 1.1rem; margin: 0 0 0.7rem; }
+.role-points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.4rem; height: 1px; background: var(--accent); }
+.role-points li:last-child { margin-bottom: 0; }
+.role-body { max-width: var(--measure); }
+@media (min-width: 60rem) {
+  .role { display: grid; grid-template-columns: 13rem minmax(0, var(--measure)); column-gap: var(--gutter); align-items: start; }
+  .role-when { margin-bottom: 0; }
+}
+
+/* Home on phones: screenshot sits under each project's title */
+@media (max-width: 59.99rem) {
+  .feat { display: flex; flex-direction: column; gap: 0; }
+  .feat .feat-body { display: contents; }
+  .feat .feat-body > h3 { order: 1; }
+  .feat .thumb { order: 2; margin: 0.9rem 0 0.4rem; }
+  .feat .feat-body > :not(h3) { order: 3; }
+}

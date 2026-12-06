@@ -25,11 +25,17 @@
   <main id="main">
     <header class="title page-title">
       <h1>About</h1>
+      <ul class="contact-row mono">
+        <li><a href="mailto:maxkempler@gmail.com">maxkempler@gmail.com</a></li>
+        <li><a href="https://github.com/MKempler">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/max-kempler">LinkedIn</a></li>
+      </ul>
     </header>
 
     <section class="about-intro" aria-label="About me">
       <div class="about-text">
-      <p>I&rsquo;ve been building things with code since I was a kid, starting with Scratch. I grew up in Maine, studied computer science at Marist, and now live in New York City. In January 2027, I&rsquo;m starting my M.S. in Computer Science at Georgia Tech, where I&rsquo;ll be focusing on machine learning.</p>
+      <p>I loved coding in Scratch as a kid, and at 11 I built my own computer from scratch. Outside of work, I&rsquo;m usually lifting, running, hunting for something good at a thrift store, or trying a new restaurant.</p>
+      <p>I grew up in Maine, studied computer science at Marist, and now live in New York City. In January 2027, I&rsquo;m starting my M.S. in Computer Science at Georgia Tech, where I&rsquo;ll be focusing on machine learning.</p>
       <p>I&rsquo;m interested in the intersection of software engineering, AI, and infrastructure. I like working on problems where there&rsquo;s something real to solve, whether that&rsquo;s making an enterprise network easier to monitor or figuring out how to make an AI system more reliable.</p>
       </div>
       <figure class="fig kid-photo">
@@ -38,33 +44,44 @@
       </figure>
     </section>
 
-    <section class="prose-block" aria-labelledby="work-h">
+    <section class="prose-block work-block" aria-labelledby="work-h">
       <div class="section-head"><h2 id="work-h" class="label">Work</h2></div>
       <div class="role">
-        <h3>LightRiver</h3>
-        <p class="role-meta mono label">Associate Software Customer Support Engineer &middot; Apr 2026 to now &middot; Remote</p>
-        <p>Most of my day is live troubleshooting for enterprise customers. I take their calls and tickets, figure out what&rsquo;s actually broken across databases, redundancy, data restores, and network gear on Linux, and either fix it or hand engineering a clean write-up with full context. I also built the network health reporting service that runs across 10+ customer networks, including a 168-node optical deployment, with dashboards and email summaries tracking about 40 metrics. And I test upgrades, patches, and data restores on pre-production servers before they roll out.</p>
+        <div class="role-side">
+          <h3>LightRiver</h3>
+          <p class="role-when mono label">Apr 2026 to now<br>Remote</p>
+        </div>
+        <div class="role-body">
+          <p class="role-title">Associate Software Customer Support Engineer</p>
+          <ul class="role-points">
+            <li>I built the network health reporting service that runs across 10+ customer networks, including a 168-node optical deployment, with dashboards and email summaries tracking about 40 metrics.</li>
+            <li>Most of my day is live troubleshooting for enterprise customers. I take their calls and tickets, figure out what&rsquo;s actually broken across databases, redundancy, data restores, and network gear on Linux, and either fix it or hand engineering a clean write-up.</li>
+            <li>I test upgrades, patches, and data restores on pre-production servers before they roll out.</li>
+          </ul>
+        </div>
       </div>
       <div class="role">
-        <h3>Center for Internet Security</h3>
-        <p class="role-meta mono label">Software Engineer Intern &middot; Dec 2023 to Nov 2025 &middot; Remote</p>
-        <p>Triaged IT ops requests in Jira, turning vague asks into clear acceptance criteria with an owner. Debugged through app logs, database state, and test failures and shipped fixes, which cut recurring production defects by 30%. Also migrated automated tests from JUnit to Spock across the Java/Groovy apps.</p>
+        <div class="role-side">
+          <h3>Center for Internet Security</h3>
+          <p class="role-when mono label">Dec 2023 to Nov 2025<br>Remote</p>
+        </div>
+        <div class="role-body">
+          <p class="role-title">Software Engineer Intern</p>
+          <p>Triaged IT ops requests in Jira, turning vague asks into clear acceptance criteria with an owner. Debugged through app logs, database state, and test failures and shipped fixes, which cut recurring production defects by 30%. Also migrated automated tests from JUnit to Spock across the Java/Groovy apps.</p>
+        </div>
       </div>
       <div class="role">
-        <h3>Marist University</h3>
-        <p class="role-meta mono label">Software Engineer Intern &middot; Jan to Dec 2023 &middot; Poughkeepsie</p>
-        <p>Worked in IT ops. Built Python tools to track 500+ IT assets and monitor system health, and fixed escalated Linux and infrastructure issues. Gathered requirements from IT leadership and wrote the docs and rollout notes for how requests and asset lifecycles get handled.</p>
+        <div class="role-side">
+          <h3>Marist University</h3>
+          <p class="role-when mono label">Jan to Dec 2023<br>Poughkeepsie</p>
+        </div>
+        <div class="role-body">
+          <p class="role-title">Software Engineer Intern</p>
+          <p>Worked in IT ops. Built Python tools to track 500+ IT assets and monitor system health, and fixed escalated Linux and infrastructure issues. Gathered requirements from IT leadership and wrote the docs and rollout notes for how requests and asset lifecycles get handled.</p>
+          <p class="role-title">Teaching Assistant, Software Development 2 <span class="role-sub mono">Summer 2023</span></p>
+          <p>Helped students work through programming concepts and debug their assignments, explaining things to people at very different skill levels.</p>
+        </div>
       </div>
-      <div class="role">
-        <h3>Marist University</h3>
-        <p class="role-meta mono label">Teaching Assistant, Software Development 2 &middot; Jun to Jul 2023</p>
-        <p>Summer TA for Software Development 2. Helped students work through programming concepts and debug their assignments, explaining things to people at very different skill levels.</p>
-      </div>
-    </section>
-
-    <section class="prose-block" aria-labelledby="out-h">
-      <div class="section-head"><h2 id="out-h" class="label">Outside of work</h2></div>
-      <p>Outside of engineering, I&rsquo;m usually lifting, running, hunting for something good at a thrift store, or trying a new restaurant.</p>
     </section>
 
   </main>
