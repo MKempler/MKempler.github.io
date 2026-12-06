@@ -693,3 +693,14 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
 .role h3 { font-size: 1.4rem; font-weight: 400; margin: 0; }
 .role .role-meta { color: var(--ink-2); margin: 0.35rem 0 0.75rem; line-height: 1.5; }
 .role p:last-child { margin: 0; }
+
+/* About: childhood photo */
+.about-intro { padding-top: 2.25rem; }
+.about-intro .about-text { max-width: var(--measure); }
+.about-intro p { margin: 0 0 1rem; }
+.kid-photo { margin: 0.5rem 0 0; max-width: 25rem; }
+@media (min-width: 60rem) {
+  .about-intro { display: grid; grid-template-columns: minmax(0, var(--measure)) 22rem; gap: 3rem; align-items: start; }
+  .kid-photo { margin-top: 0.35rem; }
+}
+.kid-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--plate-frame); }
