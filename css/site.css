@@ -780,3 +780,13 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
 .masthead nav { gap: 1.6rem; }
 .masthead nav a { font-size: 1rem; }
 @media (max-width: 30rem) { .masthead .home { font-size: 1.2rem; } .masthead nav { gap: 1.1rem; } .masthead nav a { font-size: 0.9375rem; } }
+
+/* Home on phones: tighter space above and below the intro */
+@media (max-width: 59.99rem) {
+  .intro { padding: 2rem 0 2.25rem; }
+  .intro-head .intro-more { margin-bottom: 0; }
+}
+@media (max-width: 59.99rem) { .intro .nw { white-space: normal; } }
+
+/* In-app browsers (the Google app) draw their bar over the page; clear it when they report the space */
+body { padding-top: env(safe-area-inset-top, 0px); }

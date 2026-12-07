@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .bg { fill: #f5f3ee; stroke: #b9b4a9; } .fg { fill: #1b1a17; }
-    @media (prefers-color-scheme: dark) { .bg { fill: #121110; stroke: #45423c; } .fg { fill: #e7e4dd; } }
-  </style>
-  <rect class="bg" x="0.5" y="0.5" width="31" height="31"/>
-  <text class="fg" x="16" y="23.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21">M</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1b1a17"/><text x="16" y="22.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#f5f3ee" letter-spacing="-0.5">MK</text></svg>
