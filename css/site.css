@@ -758,3 +758,7 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
   .intro-head .portrait { display: none; }
   .intro-head .intro-more { margin-top: 0; }
 }
+@media (min-width: 60rem) {
+  .intro-head { grid-template-columns: minmax(0, 1fr) 11rem; }
+  .intro-head .intro-more { max-width: none; }
+}
