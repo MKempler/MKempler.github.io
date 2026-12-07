@@ -762,3 +762,14 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
   .intro-head { grid-template-columns: minmax(0, 1fr) 11rem; }
   .intro-head .intro-more { max-width: none; }
 }
+
+/* About: contact links as icon chips */
+.contact-row { gap: 0.6rem; margin-top: 1rem; }
+.contact-row a.chip {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.9rem; border: 1px solid var(--rule-strong); border-radius: 999px;
+  background: var(--paper-2); color: var(--ink); text-decoration: none;
+  transition: border-color .15s, color .15s, transform .15s;
+}
+.contact-row a.chip svg { width: 1rem; height: 1rem; flex: none; }
+.contact-row a.chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
