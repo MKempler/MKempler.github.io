@@ -773,3 +773,10 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
 }
 .contact-row a.chip svg { width: 1rem; height: 1rem; flex: none; }
 .contact-row a.chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+/* Masthead: larger name and nav */
+.masthead { padding: 1.4rem 0 1.1rem; }
+.masthead .home { font-size: 1.35rem; }
+.masthead nav { gap: 1.6rem; }
+.masthead nav a { font-size: 1rem; }
+@media (max-width: 30rem) { .masthead .home { font-size: 1.2rem; } .masthead nav { gap: 1.1rem; } .masthead nav a { font-size: 0.9375rem; } }
