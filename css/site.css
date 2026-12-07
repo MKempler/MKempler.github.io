@@ -45,22 +45,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121110;
-    --paper-2: #1a1917;
-    --ink: #e7e4dd;
-    --ink-2: #a39e94;
-    --rule: #2c2a26;
-    --rule-strong: #45423c;
-    --accent: #e8795a;
-    --accent-soft: rgba(232, 121, 90, 0.14);
-    --mark-2: #7d786e;
-    --plate-frame: #2c2a26;
-    color-scheme: dark;
-  }
-}
-
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
