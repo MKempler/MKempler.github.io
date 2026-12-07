@@ -738,3 +738,23 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
   .feat .feat-body { max-width: 38rem; }
   .feat .thumb { margin-top: 1.4rem; }
 }
+
+/* Home: no big name; the h1 stays for screen readers and search, the intro paragraph leads */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.intro-head .portrait { grid-column: 1 / -1; grid-row: 1; width: 7rem; }
+.intro-head .intro-more { grid-row: 2; margin-top: 1.4rem; font-size: 1.2rem; line-height: 1.55; }
+@media (min-width: 60rem) {
+  .intro-head .portrait { grid-column: 2; grid-row: 1; width: 13rem; margin-top: 0.3rem; }
+  .intro-head .intro-more { grid-column: 1; grid-row: 1; margin-top: 0; }
+}
+@media (min-width: 60rem) {
+  .intro-head { align-items: center; }
+  .intro-head .portrait { margin-top: 0; width: 11rem; justify-self: end; }
+}
+/* Home on phones: no photo, just the paragraph */
+@media (max-width: 59.99rem) {
+  .intro-head { display: block; }
+  .intro-head::after { content: ""; display: block; clear: both; }
+  .intro-head .portrait { display: none; }
+  .intro-head .intro-more { margin-top: 0; }
+}
