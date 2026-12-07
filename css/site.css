@@ -790,3 +790,5 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
 
 /* In-app browsers (the Google app) draw their bar over the page; clear it when they report the space */
 body { padding-top: env(safe-area-inset-top, 0px); }
+/* Home featured on desktop: one-liners use the full width */
+@media (min-width: 60rem) { .feat .feat-body { max-width: none; } .feat .what { white-space: nowrap; } }
