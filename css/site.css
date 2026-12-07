@@ -792,3 +792,8 @@ tr.us td, tr.us th { color: var(--accent); font-weight: 500; }
 body { padding-top: env(safe-area-inset-top, 0px); }
 /* Home featured on desktop: one-liners use the full width */
 @media (min-width: 60rem) { .feat .feat-body { max-width: none; } .feat .what { white-space: nowrap; } }
+/* Home on desktop: even, tighter space around the intro */
+@media (min-width: 60rem) {
+  .intro { padding: 2.75rem 0 3rem; }
+  .intro-head .intro-more { margin-bottom: 0; }
+}
