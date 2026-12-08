@@ -131,7 +131,7 @@
               <ul class="legend">
                 <li><i class="dot ep"></i>Epicenter, from the fault time</li>
                 <li><i class="dot e2e"></i>Epicenter, end to end</li>
-                <li><i class="dot ns"></i>N-Sigma, best published</li>
+                <li><i class="dot ns"></i>N-Sigma, published</li>
                 <li><i class="dot ctl"></i>No-AI control</li>
               </ul>
             </div>
@@ -145,7 +145,7 @@
         </div>
 
         <div class="row">
-          <p>The agent ranks the true cause first on 95.1 to 97.5 percent of held-out outages, against 66.7 to 77.8 percent for N-Sigma, the best published method, and beats it on every suite (paired exact McNemar: p = 1e-16, 2e-7 and 6e-6).</p>
+          <p>The agent ranks the true cause first on 95.1 to 97.5 percent of held-out outages, against 66.7 to 77.8 percent for N-Sigma, the best of three published methods I re-ran, and beats it on every suite (paired exact McNemar: p = 1e-16, 2e-7 and 6e-6).</p>
           <aside class="note">
             <p><strong>Pre-registered.</strong> The scoring code, prompts and data split were tagged in git before the first model run.</p>
             <a class="src" href="https://github.com/MKempler/epicenter/tree/eval-spec-v1">tag eval-spec-v1</a>
@@ -162,7 +162,7 @@
               <thead><tr><th scope="col">Method</th><th scope="col">RE1</th><th scope="col">RE2</th><th scope="col">RE3</th></tr></thead>
               <tbody>
                 <tr><th scope="row">No-AI control</th><td>49.8</td><td>69.8</td><td>49.4</td></tr>
-                <tr><th scope="row">N-Sigma, best published</th><td>66.7</td><td>77.8</td><td>71.6</td></tr>
+                <tr><th scope="row">N-Sigma, published</th><td>66.7</td><td>77.8</td><td>71.6</td></tr>
                 <tr class="us"><th scope="row">Epicenter agent</th><td>95.1</td><td>96.3</td><td>97.5</td></tr>
                 <tr><th scope="row">Epicenter, end to end</th><td>84.0</td><td>85.8</td><td>61.7</td></tr>
                 <tr><th scope="row">Glimmer 30B, base</th><td>65.3</td><td>58.6</td><td>58.0</td></tr>
