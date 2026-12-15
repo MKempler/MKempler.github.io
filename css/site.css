@@ -335,7 +335,7 @@ img { display: block; max-width: 100%; height: auto; }
 .meta dt { margin-bottom: 0.2rem; }
 .meta dd { margin: 0; }
 .meta .wide { grid-column: 1 / -1; }
-.meta .links { margin-top: 0.1rem; }
+.meta .links { margin-top: 0.45rem; }
 @media (min-width: 60rem) {
   .meta { grid-template-columns: 9rem 14rem minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem; }
   .meta .wide { grid-column: auto; }
