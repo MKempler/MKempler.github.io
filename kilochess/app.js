@@ -154,7 +154,7 @@ function show(which) {
 function opponent(size, text) {
   $("chip").textContent = size;
   $("oppName").textContent = `${size} KB`;
-  $("oppSub").textContent = text ?? `Rated about ${RATING[size]}`;
+  $("oppSub").textContent = text ?? `Lichess about ${RATING[size]}`;
 }
 
 function listMoves(moves, ply) {
