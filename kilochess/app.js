@@ -2,7 +2,7 @@
 
 import { Board, SIDE, WORD } from "./board.js";
 import { Game } from "./game.js";
-import { OPPONENTS, RATING, fileOf } from "./opponents.js?v=3"; // a new number when that file changes
+import { OPPONENTS, RATING, STOCKFISH, fileOf } from "./opponents.js?v=4"; // a new number when that file changes
 import { message, pack, unpack } from "./share.js";
 
 const $ = (id) => document.getElementById(id);
@@ -557,7 +557,8 @@ function drawStart() {
       `<button class="row" data-kb="${k}"><span class="sq" style="width:${width}px;height:${width}px"></span>` +
       `<span><span class="kb">${k} KB${saved.beaten.includes(k) ? '<span class="won">&#10003; Beaten</span>' : ""}` +
       (note[k] ? `<span class="note">${note[k]}</span>` : "") +
-      `</span><span class="rating">Rated about <b>${RATING[k]}</b></span>` +
+      `</span><span class="rating">Lichess about <b>${RATING[k]}</b></span>` +
+      `<span class="rating">Stockfish about <b>${STOCKFISH[k]}</b></span>` +
       `</span><span class="pill">${saved.games[k] ? "Continue" : "Play"}</span></button>`
     );
   }).join("");
