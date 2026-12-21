@@ -4,6 +4,7 @@
 export const WORD = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
 export const SIDE = { w: "White", b: "Black" };
 
+const SLIDE = 220; // milliseconds a move takes to show
 const image = (color, type) => new URL(`pieces/${color}${type.toUpperCase()}.svg`, import.meta.url).href;
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -45,7 +46,13 @@ export class Board {
     this.side = side;
     const last = chess.history({ verbose: true }).at(-1), check = chess.isCheck();
     const legal = selected ? chess.moves({ square: selected, verbose: true }) : [];
+    const slides = slide && last && !calm() ? { [last.to]: last.from } : {}; // to: from
+    if (last && slides[last.to] && /[kq]/.test(last.flags)) {
+      const rank = last.to[1], short = last.flags.includes("k"); // the rook moves too
+      slides[(short ? "f" : "d") + rank] = (short ? "h" : "a") + rank;
+    }
     this.el.querySelectorAll(".p, #promo, #veil").forEach((e) => e.remove());
+    if (last?.captured && slides[last.to]) this.taken(last);
     this.squares.forEach((b, i) => {
       const square = this.nameOf(i), piece = chess.get(square), move = legal.find((m) => m.to === square);
       b.className = "s" + (((i >> 3) + i) % 2 ? " d" : "");
@@ -60,27 +67,41 @@ export class Board {
       if (square === selected) b.classList.add("sel");
       if (move) b.classList.add(move.captured ? "ring" : "dot");
       if (check && piece?.type === "k" && piece.color === chess.turn()) b.classList.add("check");
-      if (piece) this.place(piece, square, i, slide && last?.to === square ? last.from : null);
+      if (piece) this.place(piece, square, slides[square]);
     });
     this.el.querySelector("#arrows").innerHTML = "";
   }
 
-  place(piece, square, i, from) {
-    const e = new Image();
+  put(piece, square) {
+    const e = new Image(), [column, row] = this.placeOf(square);
     e.src = image(piece.color, piece.type);
     e.alt = "";
     e.className = "p";
     e.draggable = false;
-    e.dataset.at = square;
-    e.style.left = (i % 8) * 12.5 + "%";
-    e.style.top = (i >> 3) * 12.5 + "%";
+    e.style.left = column * 12.5 + "%";
+    e.style.top = row * 12.5 + "%";
     this.el.append(e);
-    if (!from || calm()) return;
+    return e;
+  }
+
+  place(piece, square, from) {
+    const e = this.put(piece, square);
+    e.dataset.at = square;
+    if (!from) return;
     const [a, b] = this.placeOf(from), [c, d] = this.placeOf(square);
-    e.animate([{ transform: `translate(${(a - c) * 100}%,${(b - d) * 100}%)` }, { transform: "none" }], {
-      duration: 220,
+    const zIndex = 5; // over the other pieces on its way
+    e.animate([{ transform: `translate(${(a - c) * 100}%,${(b - d) * 100}%)`, zIndex }, { transform: "none", zIndex }], {
+      duration: SLIDE,
       easing: "ease-out",
     });
+  }
+
+  // A piece that was just taken stays until the one that takes it gets there.
+  taken({ from, to, color, captured, flags }) {
+    const square = flags.includes("e") ? to[0] + from[1] : to; // en passant takes a pawn next to it
+    const e = this.put({ color: color === "w" ? "b" : "w", type: captured }, square);
+    e.animate([{ opacity: 1 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }], { duration: SLIDE, fill: "forwards" }).onfinish =
+      () => e.remove();
   }
 
   // Numbered arrows for moves like { from, to, share }, the first one strongest.

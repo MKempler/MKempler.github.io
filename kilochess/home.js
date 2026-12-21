@@ -3,11 +3,32 @@
 
 const box = document.querySelector(".kc");
 const cover = box.querySelector(".kc-cover");
+const words = [box.querySelector(".kc-turn"), box.querySelector(".kc-help")];
+const usual = words.map((e) => e.textContent);
+const say = (...texts) => words.forEach((e, i) => (e.textContent = texts[i]));
 
-let loading = null;
-function start(at) {
-  loading ??= import("./homegame.js").then(({ play }) => play(box, at));
-  return loading.catch(() => (location.href = cover.href)); // the full page can still try
+let loading = null, failures = 0;
+const taps = []; // the squares tapped while it loads
+
+function start(tapped) {
+  if (loading) return;
+  const slow = setTimeout(() => say("Loading.", ""), 250);
+  loading = import("./homegame.js?v=2") // a new number when that file changes
+    .then(({ play }) => {
+      clearTimeout(slow);
+      play(box, taps, tapped);
+    })
+    .catch(async () => {
+      clearTimeout(slow);
+      loading = null;
+      const wanted = tapped || taps.length > 0;
+      taps.length = 0;
+      if (!wanted) return say(...usual); // nobody asked for it yet
+      say("It didn't load.", "Check your connection, then tap the board to try again.");
+      // Some browsers never ask again for a file that failed. The full page can still try,
+      // but only go there if it can be reached.
+      if (++failures > 1 && (await fetch(cover.href, { cache: "no-store" }).catch(() => null))?.ok) location.href = cover.href;
+    });
 }
 
 cover.addEventListener("click", (e) => {
@@ -15,10 +36,15 @@ cover.addEventListener("click", (e) => {
   e.preventDefault();
   const r = cover.getBoundingClientRect(), eighth = (v, size) => Math.min(7, Math.max(0, Math.floor((v / size) * 8)));
   // Enter has no place on the board
-  start(e.detail ? eighth(e.clientY - r.top, r.height) * 8 + eighth(e.clientX - r.left, r.width) : null);
+  if (e.detail) taps.push(eighth(e.clientY - r.top, r.height) * 8 + eighth(e.clientX - r.left, r.width));
+  start(true);
 });
 
 // Somebody who left a game against this AI unfinished sees it again.
-try {
-  if (JSON.parse(localStorage.getItem("kilochess"))?.games?.[16]) start(null);
-} catch {}
+function resume() {
+  try {
+    if (JSON.parse(localStorage.getItem("kilochess"))?.games?.[16]) start(false);
+  } catch {}
+}
+resume();
+addEventListener("pageshow", (e) => e.persisted && resume());

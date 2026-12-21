@@ -1,11 +1,14 @@
 // A small game against the 16 KB AI on the home page. It's saved in the same place as
 // the full page's games, so a game started here can be carried on there.
 
-import { Board, SIDE, WORD } from "./board.js";
+// The numbers after ?v= change when that file changes, or browsers keep the old one.
+import { Board, SIDE, WORD } from "./board.js?v=2";
 import { Game } from "./game.js";
-import { fileOf } from "./opponents.js";
+import { fileOf } from "./opponents.js?v=4";
+import { change, drop, read, watch } from "./saves.js";
 
-const KB = 16, KEY = "kilochess", PAUSE = 600, ROWS = 4;
+const KB = 16, PAUSE = 600, ROWS = 4;
+const OTHER_TAB = 3000; // how long another tab gets to show the AI's move before this one does
 
 // Taps only: dragging would get in the way of scrolling the page.
 class TapBoard extends Board {
@@ -17,32 +20,42 @@ class TapBoard extends Board {
   }
 }
 
-function read() {
-  try {
-    return { beaten: [], games: {}, last: null, open: null, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
-  } catch {
-    return { beaten: [], games: {}, last: null, open: null };
-  }
-}
-function change(edit) {
-  const saved = read();
-  edit(saved);
-  try {
-    localStorage.setItem(KEY, JSON.stringify(saved));
-  } catch {} // private windows can refuse: the game still works
-}
-
-export function play(box, at) {
+// taps: the squares tapped while this loaded, counted from the top left.
+// tapped: did somebody ask for the board, or did it load by itself?
+export function play(box, taps, tapped) {
   const $ = (name) => box.querySelector(`.kc-${name}`);
   let game = new Game(), me = "w", undos = 0, selected = null, over = null, failed = false, turn = 0;
 
-  const old = read().games[KB];
-  if (old) {
+  /* the saved game, which another tab can change too */
+  let known; // the save this board shows
+  const inSave = () => JSON.stringify(read().games[KB]);
+  function save(edit) {
+    change(edit);
+    known = inSave();
+  }
+  function load() {
+    known = inSave();
+    [game, me, undos, selected, over, failed] = [new Game(), "w", 0, null, null, false];
+    const old = read().games[KB];
+    if (!old) return false;
     try {
       const g = new Game();
       old.moves.forEach((m) => g.play(m));
-      [game, me, undos] = [g, old.me, old.undos];
-    } catch {} // a broken save: start fresh
+      [game, me, undos] = [g, old.me, old.undos ?? 0];
+      return true;
+    } catch {
+      return false; // a broken save: start fresh
+    }
+  }
+  // Shows the newer game if another tab moved on. Returns whether it did.
+  function catchUp() {
+    if (inSave() === known) return false;
+    turn++;
+    load();
+    draw();
+    if (game.turn === me) yours();
+    else reply(OTHER_TAB);
+    return true;
   }
 
   /* the AI, in the background */
@@ -70,14 +83,14 @@ export function play(box, at) {
     });
   }
 
-  async function reply() {
+  async function reply(wait = PAUSE) {
     const mine = ++turn;
     failed = false;
     say("It's thinking.", "");
     try {
-      const pause = new Promise((done) => setTimeout(done, PAUSE));
+      const pause = new Promise((done) => setTimeout(done, wait));
       const [{ move }] = await Promise.all([ask(game.question()), pause]);
-      if (mine !== turn) return;
+      if (mine !== turn || catchUp()) return;
       game.play(move);
       moved();
     } catch {
@@ -108,11 +121,12 @@ export function play(box, at) {
 
   function yours() {
     const m = game.chess.history({ verbose: true }).at(-1);
-    if (game.chess.isCheck()) say("You're in check.", "Move your king, block, or take the attacker.");
+    const became = m?.promotion ? `Its pawn became a ${WORD[m.promotion]}.` : "";
+    if (game.chess.isCheck()) say("You're in check.", `${became} Move your king, block, or take the attacker.`.trim());
     else if (!m) say("Your move.", `You're ${SIDE[me]}. Tap a piece, then tap where it goes.`);
-    else if (m.captured) say("Your move.", `It took your ${WORD[m.captured]} on ${m.to}.`);
+    else if (m.captured) say("Your move.", `It took your ${WORD[m.captured]} on ${m.to}. ${became}`.trim());
     else if (/[kq]/.test(m.flags)) say("Your move.", "It castled.");
-    else say("Your move.", `It moved ${m.piece === "k" || m.piece === "q" ? "its" : "a"} ${WORD[m.piece]} to ${m.to}.`);
+    else say("Your move.", `It moved ${m.piece === "k" || m.piece === "q" ? "its" : "a"} ${WORD[m.piece]} to ${m.to}. ${became}`.trim());
   }
 
   function moved() {
@@ -121,7 +135,7 @@ export function play(box, at) {
     draw(true);
     if (over) return finish();
     if (game.chess.history().length > (me === "w" ? 0 : 1))
-      change((s) => {
+      save((s) => {
         s.games[KB] = { me, undos, moves: game.chess.history() };
         s.last = KB;
       });
@@ -131,9 +145,8 @@ export function play(box, at) {
 
   function finish() {
     const won = over === "checkmate" && game.turn !== me;
-    change((s) => {
-      delete s.games[KB];
-      if (s.last === KB) s.last = Object.keys(s.games).map(Number).pop() ?? null;
+    save((s) => {
+      drop(s, KB);
       if (won && !undos && !s.beaten.includes(KB)) s.beaten.push(KB);
     });
     const count = Math.ceil(game.chess.history().length / 2), moves = `${count} move${count === 1 ? "" : "s"}`;
@@ -172,7 +185,7 @@ export function play(box, at) {
   }
 
   function touch(square) {
-    if (over) return;
+    if (catchUp() || over) return;
     if (game.turn !== me) return failed ? reply() : undefined;
     if (selected && square !== selected && go(selected, square)) return;
     const mine = game.chess.get(square)?.color === me;
@@ -186,14 +199,12 @@ export function play(box, at) {
   $("new").addEventListener("click", () => {
     turn++;
     [game, me, undos, selected, over, failed] = [new Game(), "w", 0, null, null, false];
-    change((s) => {
-      delete s.games[KB];
-      if (s.last === KB) s.last = Object.keys(s.games).map(Number).pop() ?? null;
-    });
+    save((s) => drop(s, KB));
     draw();
     yours();
   });
 
+  const resumed = load();
   const el = $("board");
   el.replaceChildren();
   el.setAttribute("aria-label", "Chess board");
@@ -203,7 +214,8 @@ export function play(box, at) {
   if (game.turn === me) {
     yours();
     ask().catch(() => {}); // fetch the AI now; a problem is reported when it has to move
-    if (at !== null && !old) touch(board.nameOf(at));
+    if (!resumed) for (const i of taps) touch(board.nameOf(i));
   } else reply();
-  if (at === null && !old) board.squares[52].focus({ preventScroll: true });
+  if (tapped && !taps.length) board.squares[52].focus({ preventScroll: true }); // opened with Enter
+  watch(catchUp);
 }

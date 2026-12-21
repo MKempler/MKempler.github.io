@@ -1,8 +1,10 @@
 // The page: choosing an opponent, playing, the end of a game, and looking back at it.
 
-import { Board, SIDE, WORD } from "./board.js";
+// The numbers after ?v= change when that file changes, or browsers keep the old one.
+import { Board, SIDE, WORD } from "./board.js?v=2";
 import { Game } from "./game.js";
-import { OPPONENTS, RATING, STOCKFISH, fileOf } from "./opponents.js?v=4"; // a new number when that file changes
+import { OPPONENTS, RATING, STOCKFISH, fileOf } from "./opponents.js?v=4";
+import { change, drop as dropGame, read, watch } from "./saves.js";
 import { message, pack, unpack } from "./share.js";
 
 const $ = (id) => document.getElementById(id);
@@ -13,18 +15,28 @@ const PAUSE = 600; // milliseconds before the AI's move shows, or it feels like 
 
 /* ---------- what the page remembers ---------- */
 
-const KEY = "kilochess";
-// beaten: opponents beaten without an undo. games: one unfinished game per opponent.
-// last: the opponent of the latest unfinished game. open: the game on screen.
-let saved = { beaten: [], games: {}, last: null, open: null };
-try {
-  saved = { ...saved, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
-} catch {}
-const keep = () => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(saved));
-  } catch {} // private windows can refuse: the game still works
-};
+const OTHER_TAB = 3000; // how long another tab gets to show the AI's move before this one does
+let saved = read(); // what saves.js describes
+let known; // the save of the game on screen, as this page last saw it
+const inSave = () => JSON.stringify(saved.games[kb]);
+function save(edit) {
+  saved = change(edit);
+  known = inSave();
+}
+// Shows the newer game if another tab, or the board on the home page, moved on.
+// Returns whether it did.
+function catchUp() {
+  saved = read();
+  if ($("play").hidden) drawStart();
+  if ($("play").hidden || mode !== "live" || inSave() === known) return false;
+  if (!load(kb)) {
+    [game, undos] = [new Game(), 0]; // that game ended or was started over
+    known = inSave();
+  }
+  refresh();
+  if (!myTurn()) reply(OTHER_TAB);
+  return true;
+}
 
 /* ---------- the game on screen ---------- */
 
@@ -85,13 +97,13 @@ function ask(size, question) {
 let turn = 0; // goes up whenever an answer that's still on its way is no longer wanted
 const forget = () => ++turn;
 
-async function reply() {
+async function reply(wait = PAUSE) {
   const mine = forget();
   $("retry").hidden = true;
   try {
-    const pause = new Promise((done) => setTimeout(done, PAUSE));
+    const pause = new Promise((done) => setTimeout(done, wait));
     const [{ move }] = await Promise.all([ask(kb, game.question()), pause]);
-    if (mine !== turn) return;
+    if (mine !== turn || catchUp()) return;
     game.play(move);
     afterMove(true);
   } catch {
@@ -195,8 +207,11 @@ function refresh(slide = false) {
   $("resign").textContent = "Resign";
   for (const id of ["undo", "resign"]) $(id).classList.remove("sure");
   if (!mine) say(`${kb} KB is picking a move`);
-  else if (game.chess.isCheck()) say("You're in check", "Your king is attacked. Move it, block, or take the attacker.");
-  else if (!started) say("Your move", `You're ${SIDE[me]}. Tap a piece to see where it can go.`);
+  else if (game.chess.isCheck()) {
+    const became = game.chess.history({ verbose: true }).at(-1)?.promotion;
+    const news = became ? `Its pawn became a ${WORD[became]}. ` : "";
+    say("You're in check", `${news}Your king is attacked. Move it, block, or take the attacker.`);
+  } else if (!started) say("Your move", `You're ${SIDE[me]}. Tap a piece to see where it can go.`);
   else say("Your move", itsMove());
   $("note").textContent = undos ? `${plural(undos, "undo")} used, so a win won't count as beating ${kb} KB.` : "";
 }
@@ -227,24 +242,28 @@ $("newer").onclick = () => look((peek ?? played()) + 1);
 $("now").onclick = () => refresh();
 
 function store() {
-  if (!result && begun()) {
-    saved.games[kb] = { me, undos, moves: game.chess.history() };
-    saved.last = kb;
-  } else {
-    delete saved.games[kb];
-    if (saved.last === kb) saved.last = Object.keys(saved.games).map(Number).pop() ?? null;
-  }
-  keep();
+  save((s) => {
+    if (result || !begun()) return dropGame(s, kb);
+    s.games[kb] = { me, undos, moves: game.chess.history() };
+    s.last = kb;
+  });
 }
 
+// Puts the unfinished game on the board. Returns false if there is none, or it's broken.
 function load(size) {
   const old = saved.games[size];
   forget();
-  game = replay(old.moves);
+  try {
+    game = replay(old.moves);
+  } catch {
+    return false;
+  }
   kb = size;
   me = old.me;
-  undos = old.undos;
+  undos = old.undos ?? 0;
   result = null;
+  known = inSave();
+  return true;
 }
 
 function start(size, side = "w") {
@@ -260,9 +279,9 @@ function start(size, side = "w") {
 
 // Starts a game, or carries on with the unfinished one.
 function choose(size) {
-  if (!saved.games[size]) return start(size);
-  load(size);
-  saved.last = size;
+  saved = read();
+  if (!load(size)) return start(size);
+  save((s) => (s.last = size));
   openPlay();
 }
 
@@ -272,8 +291,7 @@ function openPlay() {
 
 function showPlay() {
   opened = true;
-  saved.open = { kb, me };
-  keep();
+  save((s) => (s.open = { kb, me }));
   show("live");
   opponent(kb);
   refresh();
@@ -310,7 +328,7 @@ function attempt(from, to, slide) {
 }
 
 function touch(square) {
-  if (mode !== "live" || !myTurn()) return false;
+  if (mode !== "live" || catchUp() || !myTurn()) return false;
   if (peek !== null) {
     refresh();
     return false;
@@ -385,7 +403,7 @@ function finish(kind, why, slide = false) {
   forget();
   result = { kind, why };
   selected = null;
-  if (kind === "win" && !undos && !saved.beaten.includes(kb)) saved.beaten.push(kb);
+  if (kind === "win" && !undos && !saved.beaten.includes(kb)) save((s) => s.beaten.push(kb));
   store();
   showResult(slide);
 }
@@ -594,6 +612,7 @@ function route() {
     return choose(size);
   }
   const hash = location.hash.slice(1), shared = hash.startsWith("g=") ? unpack(hash.slice(2), OPPONENTS) : null;
+  saved = read();
   const playing = hash === "play" || shared !== null;
   forget();
   $("start").hidden = playing;
@@ -607,12 +626,12 @@ function route() {
     const was = saved.open;
     if (!opened && was) {
       // the page was reloaded in the middle of a game
-      if (saved.games[was.kb]) load(was.kb);
-      else ({ kb, me } = was);
+      if (!load(was.kb)) ({ kb, me } = was);
     }
     showPlay();
   }
 }
 $("back").onclick = () => (mode === "review" && !review.shared ? showResult() : go(""));
 addEventListener("hashchange", route);
+watch(catchUp);
 route();
