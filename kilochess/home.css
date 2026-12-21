@@ -7,8 +7,8 @@
 .kc-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .kc .p { position: absolute; width: 12.5%; height: 12.5%; padding: 0.7%; pointer-events: none; z-index: 3; }
 .kc button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-/* width, height and margin: the site has its own .dot */
-.kc .s { position: relative; min-width: 0; width: auto; height: auto; margin: 0; padding: 0; border-radius: 0; background: var(--light); }
+/* inset, width, height and margin: the site has its own .dot */
+.kc .s { position: relative; inset: auto; min-width: 0; width: auto; height: auto; margin: 0; padding: 0; border-radius: 0; background: var(--light); }
 .kc .s.d { background: var(--dark); }
 .kc .s.last { background: color-mix(in srgb, var(--mark) 42%, var(--light)); }
 .kc .s.d.last { background: color-mix(in srgb, var(--mark) 42%, var(--dark)); }
