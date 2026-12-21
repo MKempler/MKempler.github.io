@@ -2,7 +2,7 @@
 
 import { Board, SIDE, WORD } from "./board.js";
 import { Game } from "./game.js";
-import { OPPONENTS, RATING, fileOf } from "./opponents.js";
+import { OPPONENTS, PLAYED, RATING, fileOf } from "./opponents.js?v=2"; // a new number when that file changes
 import { message, pack, unpack } from "./share.js";
 
 const $ = (id) => document.getElementById(id);
@@ -154,7 +154,7 @@ function show(which) {
 function opponent(size, text) {
   $("chip").textContent = size;
   $("oppName").textContent = `${size} KB`;
-  $("oppSub").textContent = text ?? (RATING[size] ? `${RATING[size]} on Lichess` : "Never looks ahead");
+  $("oppSub").textContent = text ?? `Rated about ${RATING[size]}`;
 }
 
 function listMoves(moves, ply) {
@@ -555,9 +555,9 @@ function drawStart() {
     const width = 44 * Math.sqrt(k / biggest);
     return (
       `<button class="row" data-kb="${k}"><span class="sq" style="width:${width}px;height:${width}px"></span>` +
-      `<span><span class="kb">${k} KB${saved.beaten.includes(k) ? '<span class="won">&#10003; Beaten</span>' : ""}</span>` +
-      (RATING[k] ? `<span class="soft small">${RATING[k]} on Lichess</span>` : "") +
+      `<span><span class="kb">${k} KB${saved.beaten.includes(k) ? '<span class="won">&#10003; Beaten</span>' : ""}` +
       (note[k] ? `<span class="note">${note[k]}</span>` : "") +
+      `</span><span class="rating">Rated about <b>${RATING[k]}</b> ${PLAYED.includes(k) ? "on Lichess" : "(estimate)"}</span>` +
       `</span><span class="pill">${saved.games[k] ? "Continue" : "Play"}</span></button>`
     );
   }).join("");
