@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kilochess</title>
+<meta name="description" content="Can you beat a chess AI that doesn't plan ahead and is smaller than a photo on your phone?">
+<link rel="canonical" href="https://maxkempler.com/kilochess/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kilochess">
+<meta property="og:description" content="Can you beat a chess AI that doesn't plan ahead and is smaller than a photo on your phone?">
+<meta property="og:url" content="https://maxkempler.com/kilochess/">
+<meta property="og:image" content="https://maxkempler.com/kilochess/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A phone photo with five small squares on it, one for each chess AI, drawn to scale">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="pieces/wN.svg">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section id="start">
+ <div>
+  <h1>Kilochess</h1>
+  <p class="tag">Can you beat a chess AI that doesn't plan ahead and is smaller than a photo on your phone?</p>
+  <figure>
+   <div class="photo">
+   <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6fb1da"/><stop offset="1" stop-color="#f6dcc0"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#5f9dbd"/><stop offset="1" stop-color="#2f7398"/></linearGradient></defs>
+    <path fill="url(#sky)" d="M0 0h400v180H0z"/><circle cx="292" cy="112" r="21" fill="#fff3d6"/>
+    <path fill="#a9bfd0" d="M0 150c40-30 62-62 88-58 22 4 34 30 58 34 30 5 40-22 62-18 30 5 50 44 92 46 40 2 70-18 100-14v40H0z"/>
+    <path fill="#7793a8" d="M0 168c30-8 50-40 78-36 30 5 44 34 84 36h-162z M240 170c34-4 56-34 84-32 30 2 50 22 76 26v8z"/>
+    <path fill="url(#sea)" d="M0 166h400v80H0z"/><path fill="#fff3d6" opacity=".75" d="M270 172h44v3h-44zM262 182h58v3h-58zM276 193h34v3h-34zM258 205h62v3h-62z"/>
+    <path fill="#e9cfa4" d="M0 226c70-20 140 6 210 4s130-22 190-10v80H0z"/><path fill="#f7e6c6" d="M0 226c70-20 140 6 210 4s130-22 190-10v6c-60-10-120 12-190 12S70 214 0 234z"/>
+    <path fill="#fff" d="M120 170l3-40 22 38zM118 170l-12 0 11-28z"/><path fill="#34495a" d="M98 172h54l-8 9h-38z"/>
+   </svg>
+    <span class="mb">One phone photo, 2 MB</span>
+    <div class="steps" id="steps"></div>
+   </div>
+   <figcaption>Each square is a whole chess AI, drawn to scale. They run on your device, not on a server.</figcaption>
+  </figure>
+ </div>
+ <div>
+  <button class="btn go" id="resume" hidden></button>
+  <h2 id="pick">Pick an opponent</h2>
+  <p class="soft small" id="order">Easiest first.</p>
+  <div id="list"></div>
+  <p class="foot small"><a href="../">Made by Max Kempler</a><a href="https://github.com/MKempler/kilochess">Code on GitHub</a></p>
+ </div>
+</section>
+
+<section id="play" hidden>
+ <div class="bar">
+  <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="who"><span class="chip" id="chip"></span><span><b id="oppName"></b><span class="soft small" id="oppSub"></span></span></div>
+  <span class="lead" id="lead"></span>
+ </div>
+ <div id="board" aria-label="Chess board"></div>
+ <div class="under">
+  <div id="live">
+   <p id="status" aria-live="polite"></p>
+   <p id="hint" class="soft small"></p>
+   <div class="tools">
+    <button class="btn go" id="retry" hidden>Try again</button>
+    <button class="btn" id="swap"></button>
+    <button class="btn arrow" id="older" aria-label="See the move before">&#8249;</button>
+    <button class="btn arrow" id="newer" aria-label="See the move after">&#8250;</button>
+    <button class="btn" id="now">Back to your game</button>
+    <button class="btn" id="undo">Undo</button>
+    <button class="btn" id="resign">Resign</button>
+   </div>
+   <p id="note" class="soft small"></p>
+  </div>
+  <div id="over" hidden>
+   <h2 id="head"></h2>
+   <p id="why"></p>
+   <div class="acts" id="acts"></div>
+   <div class="sharebox" id="sharebox" hidden></div>
+  </div>
+  <div id="review" hidden>
+   <div class="nav">
+    <button class="btn" id="prev" aria-label="One move back">&#8249;</button>
+    <input type="range" id="seek" min="0" aria-label="Move">
+    <button class="btn" id="next" aria-label="One move forward">&#8250;</button>
+   </div>
+   <p id="step" aria-live="polite"></p>
+   <ul class="likes" id="likes"></ul>
+   <p class="soft small" id="because"></p>
+   <button class="btn go" id="tryit"></button>
+  </div>
+  <div id="moves"></div>
+ </div>
+</section>
+
+<div id="toast" role="status" hidden></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

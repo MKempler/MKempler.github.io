@@ -21,6 +21,8 @@
   <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="kilochess/home.css">
+  <script type="module" src="kilochess/home.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,6 +71,26 @@
           <a class="thumb" href="work/epicenter.html" tabindex="-1" aria-hidden="true">
             <img src="img/epicenter-card-1200.jpg?v=2" srcset="img/epicenter-card-1200.jpg?v=2 1200w, img/epicenter-card.jpg?v=2 2400w" sizes="(min-width: 60rem) 54rem, 100vw" width="1600" height="1000" alt="" loading="lazy">
           </a>
+        </li>
+        <li class="feat">
+          <div class="feat-body">
+          <h3><a href="kilochess/">Kilochess</a></h3>
+          <p class="what kc-what">I made five chess AIs that don&rsquo;t plan ahead. They&rsquo;re 16, 32, 64, 128 and 256 KB, and even the biggest is smaller than a photo on your phone.</p>
+          <ul class="links">
+            <li><a class="btn" href="kilochess/">Play all five &rarr;</a></li>
+            <li><a class="btn" href="https://github.com/MKempler/kilochess">GitHub &rarr;</a></li>
+          </ul>
+          </div>
+          <div class="kc">
+            <div class="kc-board"><a class="kc-cover" href="kilochess/#16" aria-label="Play the 16 KB chess AI"><img class="p" src="kilochess/pieces/bR.svg" alt="" style="left:0.0%;top:0.0%"><img class="p" src="kilochess/pieces/bN.svg" alt="" style="left:12.5%;top:0.0%"><img class="p" src="kilochess/pieces/bB.svg" alt="" style="left:25.0%;top:0.0%"><img class="p" src="kilochess/pieces/bQ.svg" alt="" style="left:37.5%;top:0.0%"><img class="p" src="kilochess/pieces/bK.svg" alt="" style="left:50.0%;top:0.0%"><img class="p" src="kilochess/pieces/bB.svg" alt="" style="left:62.5%;top:0.0%"><img class="p" src="kilochess/pieces/bN.svg" alt="" style="left:75.0%;top:0.0%"><img class="p" src="kilochess/pieces/bR.svg" alt="" style="left:87.5%;top:0.0%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:0.0%;top:12.5%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:12.5%;top:12.5%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:25.0%;top:12.5%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:37.5%;top:12.5%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:50.0%;top:12.5%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:62.5%;top:12.5%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:75.0%;top:12.5%"><img class="p" src="kilochess/pieces/bP.svg" alt="" style="left:87.5%;top:12.5%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:0.0%;top:75.0%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:12.5%;top:75.0%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:25.0%;top:75.0%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:37.5%;top:75.0%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:50.0%;top:75.0%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:62.5%;top:75.0%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:75.0%;top:75.0%"><img class="p" src="kilochess/pieces/wP.svg" alt="" style="left:87.5%;top:75.0%"><img class="p" src="kilochess/pieces/wR.svg" alt="" style="left:0.0%;top:87.5%"><img class="p" src="kilochess/pieces/wN.svg" alt="" style="left:12.5%;top:87.5%"><img class="p" src="kilochess/pieces/wB.svg" alt="" style="left:25.0%;top:87.5%"><img class="p" src="kilochess/pieces/wQ.svg" alt="" style="left:37.5%;top:87.5%"><img class="p" src="kilochess/pieces/wK.svg" alt="" style="left:50.0%;top:87.5%"><img class="p" src="kilochess/pieces/wB.svg" alt="" style="left:62.5%;top:87.5%"><img class="p" src="kilochess/pieces/wN.svg" alt="" style="left:75.0%;top:87.5%"><img class="p" src="kilochess/pieces/wR.svg" alt="" style="left:87.5%;top:87.5%"></a></div>
+            <div class="kc-side">
+              <p class="kc-turn" aria-live="polite">Your move.</p>
+              <p class="kc-help" aria-live="polite">You&rsquo;re White. Tap a piece, then tap where it goes.</p>
+              <ol class="kc-moves" hidden><li><span>You</span><span>16 KB AI</span></li></ol>
+              <button class="kc-new" type="button" hidden>New game</button>
+              <div class="kc-sizes"><p>You&rsquo;re playing the 16 KB one. The bigger ones are stronger.</p><div><a href="kilochess/#16" style="--w:1.25rem;--f:0.62rem" aria-label="Play the 16 KB one" aria-current=true>16</a><a href="kilochess/#32" style="--w:1.77rem;--f:0.7rem" aria-label="Play the 32 KB one">32</a><a href="kilochess/#64" style="--w:2.5rem;--f:0.8rem" aria-label="Play the 64 KB one">64</a><a href="kilochess/#128" style="--w:3.54rem;--f:0.95rem" aria-label="Play the 128 KB one">128</a><a href="kilochess/#256" style="--w:5rem;--f:1.2rem" aria-label="Play the 256 KB one">256</a></div></div>
+            </div>
+          </div>
         </li>
         <li class="feat">
           <div class="feat-body">

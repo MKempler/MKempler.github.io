@@ -1,0 +1,3 @@
+The pieces are the RhosGFX set (https://rhosgfx.itch.io/), with some changes.
+The original is CC0 1.0, free for anyone to use:
+https://creativecommons.org/publicdomain/zero/1.0/
