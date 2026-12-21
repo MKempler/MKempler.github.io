@@ -286,6 +286,7 @@ function choose(size) {
 }
 
 function openPlay() {
+  opened = true; // or route() would bring back the game from the last visit instead
   go("play");
 }
 
@@ -608,7 +609,6 @@ function route() {
   if (OPPONENTS.includes(size)) {
     // a link straight to one opponent, like #64
     history.replaceState(null, "", location.pathname);
-    opened = true;
     return choose(size);
   }
   const hash = location.hash.slice(1), shared = hash.startsWith("g=") ? unpack(hash.slice(2), OPPONENTS) : null;
