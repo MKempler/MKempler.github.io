@@ -146,7 +146,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--go);margin:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-#order{margin:0 0 10px}
+#start #pick{margin-bottom:12px}
 #note{margin-top:8px}
 #why{margin-top:4px}
 #step{font-weight:700;margin-top:4px;min-height:22px}
