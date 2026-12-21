@@ -39,7 +39,7 @@ figure{margin:16px 0 0}
 .photo{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;container-type:inline-size;background:#9cc5de}
 .photo>svg{position:absolute;inset:0;width:100%;height:100%}
 .steps{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 1.6cqw 2.4cqw}
-.steps button{display:flex;align-items:flex-end;height:100%;padding:0}
+.steps button{padding:0}
 .steps i{display:grid;place-items:center;width:var(--w);height:var(--w);background:#1b1a17;color:#fff;font:800 max(13px,calc(var(--w)*.3))/1 Archivo,sans-serif;font-stretch:100%;border-radius:2px;text-align:center}
 .steps small{display:block;font-size:.5em;font-weight:600}
 .mb{position:absolute;right:10px;top:10px;background:#1b1a17cc;color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:5px}
