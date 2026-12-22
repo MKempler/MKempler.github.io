@@ -568,14 +568,12 @@ addEventListener("keydown", (e) => {
 /* ---------- the start screen ---------- */
 
 function drawStart() {
-  const note = { [OPPONENTS[0]]: "The easiest one", [OPPONENTS.at(-1)]: "The hardest one" };
   const biggest = OPPONENTS.at(-1);
   $("list").innerHTML = OPPONENTS.map((k) => {
     const width = 44 * Math.sqrt(k / biggest);
     return (
       `<button class="row" data-kb="${k}"><span class="sq" style="width:${width}px;height:${width}px"></span>` +
       `<span><span class="kb">${k} KB${saved.beaten.includes(k) ? '<span class="won">&#10003; Beaten</span>' : ""}` +
-      (note[k] ? `<span class="note">${note[k]}</span>` : "") +
       `</span><span class="rating">Lichess about <b>${RATING[k]}</b></span>` +
       `<span class="rating">Stockfish about <b>${STOCKFISH[k]}</b></span>` +
       `</span><span class="pill">${saved.games[k] ? "Continue" : "Play"}</span></button>`
