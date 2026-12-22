@@ -45,7 +45,7 @@ export function unpack(text, sizes) {
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-export function message({ kb, result, moves, undos, beaten, sizes }) {
+export function message({ kb, result, resigned, moves, undos, beaten, sizes }) {
   const helped = undos ? `, with ${plural(undos, "undo")}` : "";
   if (result === "win") {
     const steps = sizes.map((k) => `${k} ${beaten.includes(k) ? "\u25a0" : "\u25a1"}`).join("  ");
@@ -53,5 +53,6 @@ export function message({ kb, result, moves, undos, beaten, sizes }) {
   }
   if (result === "draw")
     return `I got a draw against a ${kb} KB chess AI${helped}. It never looks ahead. Can you beat it?`;
+  if (resigned) return `I resigned against a ${kb} KB chess AI after ${plural(moves, "move")}. Can you beat it?`;
   return `A ${kb} KB chess AI just beat me in ${plural(moves, "move")}. Can you beat it?`;
 }

@@ -55,6 +55,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .rating{display:block;font-size:15px;line-height:1.35}
 .won{font:700 13px Archivo,sans-serif;vertical-align:2px;background:var(--ink);color:var(--bg);padding:2px 7px;border-radius:5px}
 #resume{width:100%;margin-top:18px}
+.how{font-size:15px;line-height:1.45;color:var(--soft);border-top:1px solid var(--line);padding:14px 0 12px;max-width:34em;text-wrap:pretty}
 .foot{display:flex;flex-wrap:wrap;gap:0 22px;border-top:1px solid var(--line);padding-top:8px}
 .foot a{color:inherit;line-height:44px;text-underline-offset:3px}
 

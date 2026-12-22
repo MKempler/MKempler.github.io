@@ -3,9 +3,9 @@
 // The numbers after ?v= change when that file changes, or browsers keep the old one.
 import { Board, SIDE, WORD } from "./board.js?v=2";
 import { Game } from "./game.js";
-import { OPPONENTS, RATING, STOCKFISH, fileOf } from "./opponents.js?v=4";
+import { OPPONENTS, RATING, fileOf } from "./opponents.js?v=5";
 import { change, drop as dropGame, read, watch } from "./saves.js";
-import { message, pack, unpack } from "./share.js";
+import { message, pack, unpack } from "./share.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -452,7 +452,7 @@ function showResult(slide = false) {
 
 async function share() {
   const moves = game.chess.history({ verbose: true });
-  const text = message({ kb, result: result.kind, moves: fullMoves(moves.length), undos, beaten: saved.beaten, sizes: OPPONENTS });
+  const text = message({ kb, result: result.kind, resigned: result.why === "resigned", moves: fullMoves(moves.length), undos, beaten: saved.beaten, sizes: OPPONENTS });
   const url = `${location.origin}${location.pathname}#g=${pack({ kb, me, moves })}`;
   if (navigator.share && matchMedia("(pointer:coarse)").matches)
     try {
@@ -575,7 +575,6 @@ function drawStart() {
       `<button class="row" data-kb="${k}"><span class="sq" style="width:${width}px;height:${width}px"></span>` +
       `<span><span class="kb">${k} KB${saved.beaten.includes(k) ? '<span class="won">&#10003; Beaten</span>' : ""}` +
       `</span><span class="rating">Lichess about <b>${RATING[k]}</b></span>` +
-      `<span class="rating">Stockfish about <b>${STOCKFISH[k]}</b></span>` +
       `</span><span class="pill">${saved.games[k] ? "Continue" : "Play"}</span></button>`
     );
   }).join("");
