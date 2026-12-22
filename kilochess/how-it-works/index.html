@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How Kilochess works &middot; Max Kempler</title>
+  <meta name="description" content="Five chess AIs, from 256 KB down to 16 KB, that choose a move from a single look at the board.">
+  <link rel="canonical" href="https://maxkempler.com/kilochess/how-it-works/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Kilochess works">
+  <meta property="og:description" content="Five chess AIs, from 256 KB down to 16 KB, that choose a move from a single look at the board.">
+  <meta property="og:url" content="https://maxkempler.com/kilochess/how-it-works/">
+  <meta property="og:image" content="https://maxkempler.com/kilochess/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css?v=9ba662ac">
+  <style>
+    .chart { display: block; width: 100%; height: auto; font-family: var(--mono); }
+    .figbox { border-top: 1px solid var(--ink); padding-top: 0.9rem; }
+    .flow { display: grid; gap: 1.5rem; font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; color: var(--ink-2); }
+    .flow > div { position: relative; border: 1px solid var(--rule-strong); padding: 0.7rem 0.8rem; }
+    .flow > div.ai { border: 2px solid var(--accent); }
+    .flow b { display: block; color: var(--ink); font-weight: 500; }
+    .flow > div + div::before { content: "\2193"; position: absolute; top: -1.45rem; left: 50%; transform: translateX(-50%); color: var(--ink); font-size: 0.95rem; }
+    @media (min-width: 40rem) {
+      .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .flow > div + div::before { content: "\2192"; top: 50%; left: -1.25rem; transform: translateY(-50%); }
+    }
+    .boardfig { display: grid; gap: 1.25rem; }
+    @media (min-width: 40rem) { .boardfig { grid-template-columns: 1fr 1fr; gap: 1.75rem; } }
+    .votes { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); margin-bottom: 1.1rem; }
+    .votes p { margin: 0 0 0.4rem; } .votes b { color: var(--ink); font-weight: 500; }
+    .vote { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3.2rem; gap: 0.5rem; align-items: center; height: 1.6rem; }
+    .vote .bar i { display: block; height: 0.6rem; background: var(--mark-2); border-radius: 0 4px 4px 0; }
+    .vote.mate .bar i { background: var(--accent); } .vote span:last-child { text-align: right; }
+    .key { font-family: var(--mono); font-size: 0.75rem; }
+    .legend .dot.plain { border: 2px solid var(--mark-2); background: var(--paper); }
+    .fig { min-width: 0; } .row > * { min-width: 0; }
+    td b { font-weight: 500; }
+    @page { size: Letter; margin: 0.6in; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="home" href="../../">Max Kempler</a>
+    <nav aria-label="Site">
+      <a href="../../projects.html">Projects</a>
+      <a href="../../about.html">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main"><article>
+    <div class="crumb"><a href="../../projects.html">Projects</a> / <a href="../">Kilochess</a></div>
+    <header class="title">
+      <h1>How Kilochess works</h1>
+      <p class="dek">Five chess AIs, from 256 KB down to 16 KB, that choose a move from a single look at the board.</p>
+    </header>
+
+    <section aria-labelledby="move">
+      <div class="row"><h2 id="move">How it picks a move</h2></div>
+      <div class="row">
+        <figure class="fig"><div class="figbox"><div class="flow">
+          <div><b>The board</b>64 squares, castling rights, en passant</div>
+          <div><b>Links between squares</b>10 kinds, such as same diagonal or attacked by. Worked out by ordinary code</div>
+          <div class="ai"><b>The AI</b>3 to 7 layers, run 2 or 3 times</div>
+          <div><b>4,096 scores</b>one for every from and to square. The best legal one is played</div>
+        </div></div>
+        <figcaption><span class="n">Fig. 1</span>What happens on each move. The outlined box is what the 16 to 256 KB hold.</figcaption></figure>
+      </div>
+      <div class="row">
+        <p>The AI is a small transformer, the kind of network behind modern language models. Here it reads the 64 squares of a board instead of words. In each layer, every square gathers information from the other squares. At the end the AI gives a score to every pair of from and to squares, illegal moves are crossed out, and the highest score is played. It never tries moves out first.</p>
+      </div>
+      <div class="row">
+        <figure class="fig"><div class="figbox"><div class="boardfig"><div><svg class="chart" viewBox="0 0 360 360" role="img" aria-label="White to move: king f4, rook e5, bishop b3, pawn h3. Black: king h8, rook a6, knight a2, pawns c6 and g7. Rook to h5 is checkmate."><rect x="0" y="315" width="45" height="45" fill="#c4bcab"/><text x="3" y="326" font-size="10" fill="#57534b">1</text><text x="36" y="356" font-size="10" fill="#57534b">a</text><rect x="45" y="315" width="45" height="45" fill="#ebe6db"/><text x="81" y="356" font-size="10" fill="#57534b">b</text><rect x="90" y="315" width="45" height="45" fill="#c4bcab"/><text x="126" y="356" font-size="10" fill="#57534b">c</text><rect x="135" y="315" width="45" height="45" fill="#ebe6db"/><text x="171" y="356" font-size="10" fill="#57534b">d</text><rect x="180" y="315" width="45" height="45" fill="#c4bcab"/><text x="216" y="356" font-size="10" fill="#57534b">e</text><rect x="225" y="315" width="45" height="45" fill="#ebe6db"/><text x="261" y="356" font-size="10" fill="#57534b">f</text><rect x="270" y="315" width="45" height="45" fill="#c4bcab"/><text x="306" y="356" font-size="10" fill="#57534b">g</text><rect x="315" y="315" width="45" height="45" fill="#ebe6db"/><text x="351" y="356" font-size="10" fill="#57534b">h</text><rect x="0" y="270" width="45" height="45" fill="#ebe6db"/><text x="3" y="281" font-size="10" fill="#57534b">2</text><rect x="45" y="270" width="45" height="45" fill="#c4bcab"/><rect x="90" y="270" width="45" height="45" fill="#ebe6db"/><rect x="135" y="270" width="45" height="45" fill="#c4bcab"/><rect x="180" y="270" width="45" height="45" fill="#ebe6db"/><rect x="225" y="270" width="45" height="45" fill="#c4bcab"/><rect x="270" y="270" width="45" height="45" fill="#ebe6db"/><rect x="315" y="270" width="45" height="45" fill="#c4bcab"/><rect x="0" y="225" width="45" height="45" fill="#c4bcab"/><text x="3" y="236" font-size="10" fill="#57534b">3</text><rect x="45" y="225" width="45" height="45" fill="#ebe6db"/><rect x="90" y="225" width="45" height="45" fill="#c4bcab"/><rect x="135" y="225" width="45" height="45" fill="#ebe6db"/><rect x="180" y="225" width="45" height="45" fill="#c4bcab"/><rect x="225" y="225" width="45" height="45" fill="#ebe6db"/><rect x="270" y="225" width="45" height="45" fill="#c4bcab"/><rect x="315" y="225" width="45" height="45" fill="#ebe6db"/><rect x="0" y="180" width="45" height="45" fill="#ebe6db"/><text x="3" y="191" font-size="10" fill="#57534b">4</text><rect x="45" y="180" width="45" height="45" fill="#c4bcab"/><rect x="90" y="180" width="45" height="45" fill="#ebe6db"/><rect x="135" y="180" width="45" height="45" fill="#c4bcab"/><rect x="180" y="180" width="45" height="45" fill="#ebe6db"/><rect x="225" y="180" width="45" height="45" fill="#c4bcab"/><rect x="270" y="180" width="45" height="45" fill="#ebe6db"/><rect x="315" y="180" width="45" height="45" fill="#c4bcab"/><rect x="0" y="135" width="45" height="45" fill="#c4bcab"/><text x="3" y="146" font-size="10" fill="#57534b">5</text><rect x="45" y="135" width="45" height="45" fill="#ebe6db"/><rect x="90" y="135" width="45" height="45" fill="#c4bcab"/><rect x="135" y="135" width="45" height="45" fill="#ebe6db"/><rect x="180" y="135" width="45" height="45" fill="#c4bcab"/><rect x="225" y="135" width="45" height="45" fill="#ebe6db"/><rect x="270" y="135" width="45" height="45" fill="#c4bcab"/><rect x="315" y="135" width="45" height="45" fill="#ebe6db"/><rect x="0" y="90" width="45" height="45" fill="#ebe6db"/><text x="3" y="101" font-size="10" fill="#57534b">6</text><rect x="45" y="90" width="45" height="45" fill="#c4bcab"/><rect x="90" y="90" width="45" height="45" fill="#ebe6db"/><rect x="135" y="90" width="45" height="45" fill="#c4bcab"/><rect x="180" y="90" width="45" height="45" fill="#ebe6db"/><rect x="225" y="90" width="45" height="45" fill="#c4bcab"/><rect x="270" y="90" width="45" height="45" fill="#ebe6db"/><rect x="315" y="90" width="45" height="45" fill="#c4bcab"/><rect x="0" y="45" width="45" height="45" fill="#c4bcab"/><text x="3" y="56" font-size="10" fill="#57534b">7</text><rect x="45" y="45" width="45" height="45" fill="#ebe6db"/><rect x="90" y="45" width="45" height="45" fill="#c4bcab"/><rect x="135" y="45" width="45" height="45" fill="#ebe6db"/><rect x="180" y="45" width="45" height="45" fill="#c4bcab"/><rect x="225" y="45" width="45" height="45" fill="#ebe6db"/><rect x="270" y="45" width="45" height="45" fill="#c4bcab"/><rect x="315" y="45" width="45" height="45" fill="#ebe6db"/><rect x="0" y="0" width="45" height="45" fill="#ebe6db"/><text x="3" y="11" font-size="10" fill="#57534b">8</text><rect x="45" y="0" width="45" height="45" fill="#c4bcab"/><rect x="90" y="0" width="45" height="45" fill="#ebe6db"/><rect x="135" y="0" width="45" height="45" fill="#c4bcab"/><rect x="180" y="0" width="45" height="45" fill="#ebe6db"/><rect x="225" y="0" width="45" height="45" fill="#c4bcab"/><rect x="270" y="0" width="45" height="45" fill="#ebe6db"/><rect x="315" y="0" width="45" height="45" fill="#c4bcab"/><image href="../pieces/bK.svg" x="317" y="2" width="41" height="41"/><image href="../pieces/bP.svg" x="272" y="47" width="41" height="41"/><image href="../pieces/bP.svg" x="92" y="92" width="41" height="41"/><image href="../pieces/bR.svg" x="2" y="92" width="41" height="41"/><image href="../pieces/wR.svg" x="182" y="137" width="41" height="41"/><image href="../pieces/wK.svg" x="227" y="182" width="41" height="41"/><image href="../pieces/wP.svg" x="317" y="227" width="41" height="41"/><image href="../pieces/wB.svg" x="47" y="227" width="41" height="41"/><image href="../pieces/bN.svg" x="2" y="272" width="41" height="41"/><line x1="202.5" y1="137.5" x2="202.5" y2="41.5" stroke="#57534b" stroke-width="6"/><polygon points="202.5,32.5 210.5,46.5 194.5,46.5" fill="#57534b"/><line x1="222.5" y1="157.5" x2="318.5" y2="157.5" stroke="#8c2f1e" stroke-width="6"/><polygon points="327.5,157.5 313.5,165.5 313.5,149.5" fill="#8c2f1e"/></svg></div><div><div class="votes"><p><b>256 KB</b> prefers Rh5#</p><div class="vote mate"><span>Rh5#</span><span class="bar"><i style="width:88.5%"></i></span><span>88.5%</span></div><div class="vote"><span>Re8+</span><span class="bar"><i style="width:4.6%"></i></span><span>4.6%</span></div><div class="vote"><span>Kg5</span><span class="bar"><i style="width:3.5%"></i></span><span>3.5%</span></div><div class="vote"><span>Bf7</span><span class="bar"><i style="width:0.6%"></i></span><span>0.6%</span></div></div><div class="votes"><p><b>16 KB</b> prefers Re8+</p><div class="vote"><span>Re8+</span><span class="bar"><i style="width:31.9%"></i></span><span>31.9%</span></div><div class="vote mate"><span>Rh5#</span><span class="bar"><i style="width:22.7%"></i></span><span>22.7%</span></div><div class="vote"><span>Bc4</span><span class="bar"><i style="width:9.2%"></i></span><span>9.2%</span></div><div class="vote"><span>h4</span><span class="bar"><i style="width:7.1%"></i></span><span>7.1%</span></div></div></div></div></div>
+        <figcaption><span class="n">Fig. 2</span>White to move. Rh5 is checkmate (red). The 256 KB version puts 88.5% of its preference on it. The 16 KB version ranks it second, behind a rook check that doesn't mate (gray). I picked this position because it shows the difference clearly. Versions of December 22, 2026.</figcaption></figure>
+      </div>
+      <div class="row">
+        <p>Some of the work is done by ordinary code, not by the AI. That code tells it which squares are connected along lines, diagonals and knight jumps, and which pieces attack what. It mixes up the first four moves so games don't repeat, and it steers away from repeating a position when the AI thinks it is winning. Pawns always promote to a queen.</p>
+        <aside class="note"><p>The choice of links follows <a href="https://github.com/KilroyHere/chess-nn">chess-nn</a>, an open project that measured how much each kind of input helps.</p></aside>
+      </div>
+    </section>
+
+    <section aria-labelledby="small">
+      <div class="row"><h2 id="small">How it stays small</h2></div>
+      <div class="row"><p><strong>It uses the same layers more than once.</strong> Depth helps, but every layer costs bytes. So the AI sends the board through its few layers two or three times.</p></div>
+      <div class="row"><p><strong>It stores every number roughly.</strong> Networks are usually trained with 16 or 32 bits per number. I store the big tables in 4, so each number can take only 16 different values, scaled row by row. The small tables get 8 bits. For the last 40% of training, the AI already plays with the rounded numbers, so it can learn to live with them.</p></div>
+      <div class="row"><div class="table-wrap"><table><caption>The five designs</caption><thead><tr><th scope="col">Version</th><th scope="col">Bytes</th><th scope="col">Numbers stored</th><th scope="col">Layers</th><th scope="col">Times run</th><th scope="col">Width</th></tr></thead><tbody><tr><th scope="row">256 KB</th><td>255,840</td><td>449,334</td><td>7</td><td>3</td><td>80</td></tr><tr><th scope="row">128 KB</th><td>128,454</td><td>212,385</td><td>7</td><td>3</td><td>56</td></tr><tr><th scope="row">64 KB</th><td>65,022</td><td>101,833</td><td>5</td><td>3</td><td>40</td></tr><tr><th scope="row">32 KB</th><td>32,676</td><td>46,207</td><td>5</td><td>2</td><td>24</td></tr><tr><th scope="row">16 KB</th><td>16,359</td><td>20,454</td><td>3</td><td>2</td><td>16</td></tr></tbody></table></div>
+        <aside class="note"><p><strong>Width</strong> is how many numbers the AI uses to describe each square while it thinks.</p></aside></div>
+    </section>
+
+    <section aria-labelledby="learned">
+      <div class="row"><h2 id="learned">How it learned</h2></div>
+      <div class="row"><p>The training positions come from <a href="https://database.lichess.org/#evals">Lichess's public database</a> of positions analyzed by Stockfish, about 415 million of them. The current versions learned from the moves Stockfish found best, and also from another, bigger chess network.</p></div>
+      <div class="row"><p>A fuller write-up with the results is coming.</p></div>
+    </section>
+  </article></main>
+</div>
+</body>
+</html>

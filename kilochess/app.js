@@ -584,15 +584,11 @@ function drawStart() {
     const unit = k > 100 ? "<small>KB</small>" : "";
     return `<button data-kb="${k}" tabindex="-1" aria-hidden="true" style="--w:${width.toFixed(2)}cqw"><i><span>${k}${unit}</span></i></button>`;
   }).join("");
-  $("resume").hidden = !saved.last;
-  $("resume").textContent = `Continue your game against ${saved.last} KB`;
-  $("pick").textContent = saved.last ? "Or pick an opponent" : "Pick an opponent";
 }
 $("start").addEventListener("click", (e) => {
   const b = e.target.closest("[data-kb]");
   if (b) choose(Number(b.dataset.kb));
 });
-$("resume").onclick = () => choose(saved.last);
 
 /* ---------- moving between screens, so the phone's back button works ---------- */
 
