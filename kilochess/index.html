@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="pieces/wN.svg">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=532d6466">
+<link rel="stylesheet" href="style.css?v=e77710ef">
 </head>
 <body>
 <header class="masthead">
@@ -31,10 +31,11 @@
 <main>
 
 <section id="start">
- <div>
+ <div class="top">
   <h1>Kilochess</h1>
   <p class="tag">Can you beat a chess AI that doesn't plan ahead and is smaller than a photo on your phone?</p>
-  <figure>
+ </div>
+ <figure>
    <div class="photo">
    <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6fb1da"/><stop offset="1" stop-color="#f6dcc0"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#5f9dbd"/><stop offset="1" stop-color="#2f7398"/></linearGradient></defs>
@@ -49,11 +50,12 @@
     <div class="steps" id="steps"></div>
    </div>
    <figcaption>Each square is a whole chess AI, drawn to scale. They run on your device, not on a server.</figcaption>
-  </figure>
- </div>
- <div>
+ </figure>
+ <div class="opps">
   <h2 id="pick">Pick an opponent</h2>
   <div id="list"></div>
+ </div>
+ <div class="about">
   <p class="how">The AI looks at the board once, gives every move a score, and plays the move with the highest one. It never tries a move out to see what happens next.</p>
   <ul class="links">
    <li><a href="how-it-works/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M5 3h9l5 5v13H5zM14 3v5h5M9 13h6M9 17h6"/></svg><span>How it works</span></a></li>
